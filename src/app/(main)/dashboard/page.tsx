@@ -1,3 +1,5 @@
+
+'use client';
 import {
   Card,
   CardContent,
@@ -16,23 +18,37 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan } from "lucide-react";
+import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
-const statusMetrics = extinguishers.reduce(
-  (acc, ext) => {
-    acc[ext.status] = (acc[ext.status] || 0) + 1;
-    return acc;
-  },
-  {} as Record<InspectionStatus, number>
-);
+const totalExtinguishers = extinguishers.length;
+const passedInspections = extinguishers.filter(e => e.status === 'Passed').length;
+const failedInspections = extinguishers.filter(e => e.status === 'Failed').length;
+const dueInspections = extinguishers.filter(e => e.status === 'Due').length;
+const overdueInspections = extinguishers.filter(e => e.status === 'Overdue').length;
+const pendingInspections = dueInspections + overdueInspections;
+const lastChecked = passedInspections + failedInspections;
+
 
 const summaryCards = [
-  { title: "Overdue", value: statusMetrics.Overdue || 0, icon: AlertCircle, color: "text-red-500" },
-  { title: "Due Today", value: statusMetrics.Due || 0, icon: CalendarClock, color: "text-yellow-500" },
-  { title: "Passed", value: statusMetrics.Passed || 0, icon: CheckCircle, color: "text-green-500" },
-  { title: "Failed", value: statusMetrics.Failed || 0, icon: XCircle, color: "text-destructive" },
+  { title: "Total Extinguishers", value: totalExtinguishers, icon: Package, color: "text-blue-500" },
+  { title: "Pending to Check", value: pendingInspections, icon: CalendarClock, color: "text-yellow-500" },
+  { title: "Passed", value: passedInspections, icon: CheckCircle, color: "text-green-500" },
+  { title: "Failed", value: failedInspections, icon: XCircle, color: "text-destructive" },
 ];
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
@@ -45,22 +61,49 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
   return <Icon className="h-4 w-4 text-muted-foreground" />;
 };
 
+const chartData = [
+  { name: 'Passed', value: passedInspections, fill: "hsl(var(--chart-2))" },
+  { name: 'Failed', value: failedInspections, fill: "hsl(var(--destructive))" },
+  { name: 'Pending', value: pendingInspections, fill: "hsl(var(--chart-4))" },
+];
+
+const chartConfig = {
+  value: {
+    label: "Count",
+  },
+  Passed: {
+    label: "Passed",
+    color: "hsl(var(--chart-2))",
+  },
+  Failed: {
+    label: "Failed",
+    color: "hsl(var(--destructive))",
+  },
+  Pending: {
+    label: "Pending",
+    color: "hsl(var(--chart-4))",
+  },
+}
+
 
 export default function DashboardPage() {
   const recentInspections = inspections.slice(0, 5);
-
-  const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destructive" | "outline"> = {
-    Passed: "default",
-    Failed: "destructive",
-    Due: "outline",
-    Overdue: "secondary",
-  };
   
   const getExtinguisher = (id: string) => extinguishers.find(e => e.extinguisher_id === id);
   const getTechnician = (uid: string) => users.find(u => u.uid === uid);
 
   return (
     <div className="flex flex-col gap-8">
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold md:text-2xl">Dashboard</h1>
+        <Button asChild>
+          <Link href="/reports">
+            <File className="h-4 w-4 mr-2" />
+            Generate Report
+          </Link>
+        </Button>
+      </div>
+
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
         {summaryCards.map((card) => (
           <Card key={card.title}>
@@ -70,60 +113,88 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{card.value}</div>
-              <p className="text-xs text-muted-foreground">
-                inspections require attention
-              </p>
             </CardContent>
           </Card>
         ))}
       </div>
-      
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent Inspections</CardTitle>
-          <CardDescription>
-            A log of the most recent fire extinguisher inspections.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Extinguisher</TableHead>
-                <TableHead className="hidden sm:table-cell">Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden md:table-cell">Technician</TableHead>
-                <TableHead className="text-right">Date</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recentInspections.map((inspection) => {
-                const extinguisher = getExtinguisher(inspection.extinguisher_id);
-                const technician = getTechnician(inspection.technician_uid);
-                return (
-                <TableRow key={inspection.inspection_id}>
-                  <TableCell>
-                    <div className="font-medium">{extinguisher?.extinguisher_id}</div>
-                    <div className="hidden text-sm text-muted-foreground md:inline">
-                      {extinguisher?.location}
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    {extinguisher && <ExtinguisherTypeIcon type={extinguisher.type} />}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={inspection.status === 'Passed' ? 'default': 'destructive'}>
-                      {inspection.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">{technician?.name}</TableCell>
-                  <TableCell className="text-right">{inspection.date}</TableCell>
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="lg:col-span-4">
+          <CardHeader>
+            <CardTitle>Recent Inspections</CardTitle>
+            <CardDescription>
+              A log of the most recent fire extinguisher inspections.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Extinguisher</TableHead>
+                  <TableHead className="hidden sm:table-cell">Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden md:table-cell">Technician</TableHead>
+                  <TableHead className="text-right">Date</TableHead>
                 </TableRow>
-              )})}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+              </TableHeader>
+              <TableBody>
+                {recentInspections.map((inspection) => {
+                  const extinguisher = getExtinguisher(inspection.extinguisher_id);
+                  const technician = getTechnician(inspection.technician_uid);
+                  return (
+                  <TableRow key={inspection.inspection_id}>
+                    <TableCell>
+                      <div className="font-medium">{extinguisher?.extinguisher_id}</div>
+                      <div className="hidden text-sm text-muted-foreground md:inline">
+                        {extinguisher?.location}
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      {extinguisher && <ExtinguisherTypeIcon type={extinguisher.type} />}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={inspection.status === 'Passed' ? 'default': 'destructive'}>
+                        {inspection.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">{technician?.name}</TableCell>
+                    <TableCell className="text-right">{inspection.date}</TableCell>
+                  </TableRow>
+                )})}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Inspection Overview</CardTitle>
+            <CardDescription>
+              A summary of all extinguisher inspection statuses.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="pl-2">
+            <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+              <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 10 }}>
+                <YAxis
+                  dataKey="name"
+                  type="category"
+                  tickLine={false}
+                  tickMargin={10}
+                  axisLine={false}
+                  tickFormatter={(value) => value.slice(0, 3)}
+                />
+                <XAxis dataKey="value" type="number" hide />
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent indicator="dot" />}
+                />
+                <Bar dataKey="value" layout="vertical" radius={5} />
+              </BarChart>
+            </ChartContainer>
+          </CardContent>
+        </Card>
+      </div>
     </div>
-  );
+    );
 }
