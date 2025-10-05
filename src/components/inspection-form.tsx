@@ -116,29 +116,32 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = true;
-      recognitionRef.current.interimResults = true;
+      recognitionRef.current.continuous = false; // Changed to false for better control
+      recognitionRef.current.interimResults = false; // Changed to false for final results
 
       recognitionRef.current.onresult = (event: any) => {
-        const transcript = Array.from(event.results)
-          .map((result: any) => result[0])
-          .map((result) => result.transcript)
-          .join('');
-        
-        // For interim results, you might want to show them differently
-        // This implementation just appends final results.
+        const transcript = event.results[event.results.length - 1][0].transcript.trim();
+        if (transcript) {
+          const currentNotes = form.getValues('notes') || '';
+          form.setValue('notes', (currentNotes + ' ' + transcript).trim());
+        }
       };
 
       recognitionRef.current.onend = () => {
-         if (isRecording) {
-            // Restart recognition if it stops unexpectedly
-            recognitionRef.current.start();
-         }
+         setIsRecording(false);
       };
 
       recognitionRef.current.onerror = (event: any) => {
         if (event.error === 'aborted') {
             console.log('Speech recognition aborted.');
+            setIsRecording(false);
+            return;
+        }
+        if (event.error === 'no-speech') {
+            toast({
+                title: "No Speech Detected",
+                description: "Please try speaking again.",
+            });
             setIsRecording(false);
             return;
         }
@@ -158,7 +161,14 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
             description: "Your browser does not support voice-to-text.",
         });
     }
-  }, [isRecording, toast]);
+
+    // Cleanup function
+    return () => {
+        if(recognitionRef.current) {
+            recognitionRef.current.stop();
+        }
+    }
+  }, [toast, form]);
 
 
   const handleToggleRecording = () => {
@@ -166,20 +176,10 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
 
     if (isRecording) {
       recognitionRef.current.stop();
-       // Process final result
-      recognitionRef.current.onresult = (event: any) => {
-         const finalTranscript = Array.from(event.results)
-            .map((result: any) => result[0])
-            .map(result => result.transcript)
-            .join('');
-        const currentNotes = form.getValues('notes') || '';
-        form.setValue('notes', (currentNotes + ' ' + finalTranscript).trim());
-      }
-
     } else {
       recognitionRef.current.start();
+      setIsRecording(true);
     }
-    setIsRecording(!isRecording);
   };
 
 
@@ -415,3 +415,5 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
+
+    
