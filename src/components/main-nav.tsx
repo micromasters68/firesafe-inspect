@@ -8,11 +8,12 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy } from 'lucide-react';
+import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User } from 'lucide-react';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
+  { href: '/technician', label: 'Technician View', icon: User },
   { href: '/reports', label: 'Reports', icon: FileText },
 ];
 
