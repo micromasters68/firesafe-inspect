@@ -55,28 +55,42 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const checklists: Record<ExtinguisherType, string[]> = {
-  CO2: ['Weigh unit', 'Inspect horn/hose', 'Check valve assembly'],
-  Powder: ['Weigh unit', 'Inspect nozzle', 'Check powder flow'],
-  Water: ['Open unit', 'Inspect cartridge', 'Check liquid'],
+  CO2: [
+    'Located in designated place',
+    'Tamper seals intact',
+    'Exterior cleaned',
+    'Weigh unit', 
+    'Inspect horn/hose', 
+    'Check valve assembly'
+  ],
+  Powder: [
+    'Located in designated place',
+    'Pressure gauge operable',
+    'Tamper seals intact',
+    'Exterior cleaned',
+    'Weigh unit', 
+    'Inspect nozzle', 
+    'Check powder flow'
+  ],
+  Water: [
+    'Located in designated place',
+    'Pressure gauge operable',
+    'Tamper seals intact',
+    'Exterior cleaned',
+    'Open unit', 
+    'Inspect cartridge', 
+    'Check liquid'
+  ],
 };
-
-const commonChecklist = [
-  'Located in designated place',
-  'Pressure gauge operable',
-  'Tamper seals intact',
-  'Exterior cleaned',
-];
 
 export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher }) {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const initialState = { message: null, result: null };
-  const [state, dispatch] = useActionState(runComplianceCheck, initialState);
-  const [isPending, startTransition] = useTransition();
-
-  const typeSpecificChecklist = checklists[extinguisher.type];
-  const allChecklistItems = [...commonChecklist, ...typeSpecificChecklist];
+  const [state, dispatch, isPending] = useActionState(runComplianceCheck, initialState);
+  
+  const relevantChecklist = checklists[extinguisher.type] || [];
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -88,7 +102,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       weightReading: '',
       pressureGaugeReading: '',
       notes: '',
-      checklist: allChecklistItems.reduce((acc, item) => ({...acc, [item]: false }), {}),
+      checklist: relevantChecklist.reduce((acc, item) => ({...acc, [item]: false }), {}),
     },
   });
 
@@ -104,9 +118,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     }
   }
   
-  const handleAnalyze = () => {
+  const onSubmit = (values: FormData) => {
     const formData = new FormData();
-    const values = form.getValues();
     formData.append('extinguisherType', values.extinguisherType);
     formData.append('lastInspectionDate', values.lastInspectionDate);
     formData.append('weightReading', values.weightReading);
@@ -114,9 +127,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     formData.append('location', values.location);
     formData.append('notes', values.notes || '');
 
-    startTransition(() => {
-        dispatch(formData);
-    });
+    dispatch(formData);
   };
 
   useEffect(() => {
@@ -130,8 +141,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     <>
       <Form {...form}>
         <form 
+          onSubmit={form.handleSubmit(onSubmit)}
           className="grid gap-6"
-          onSubmit={form.handleSubmit(handleAnalyze)}
         >
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-6">
@@ -217,53 +228,28 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                     <CardHeader>
                     <CardTitle>Inspection Checklist</CardTitle>
                     <CardDescription>
-                        Complete the checklist based on IS 2190:2024 standards.
+                        Complete the checklist based on IS 2190:2024 standards for a {extinguisher.type} extinguisher.
                     </CardDescription>
                     </CardHeader>
                     <CardContent className="grid gap-4">
-                        <div>
-                            <h3 className="text-sm font-medium mb-4">Common Checks</h3>
-                            <div className="grid gap-3">
-                                {commonChecklist.map(item => (
-                                    <FormField
-                                        key={item}
-                                        control={form.control}
-                                        name={`checklist.${item}`}
-                                        render={({ field }) => (
-                                            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-3">
-                                                <FormControl>
-                                                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                                                </FormControl>
-                                                <div className="space-y-1 leading-none">
-                                                    <FormLabel>{item}</FormLabel>
-                                                </div>
-                                            </FormItem>
-                                        )}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                        <div>
-                            <h3 className="text-sm font-medium mb-4">{extinguisher.type} Specific Checks</h3>
-                            <div className="grid gap-3">
-                                {typeSpecificChecklist.map(item => (
-                                    <FormField
-                                        key={item}
-                                        control={form.control}
-                                        name={`checklist.${item}`}
-                                        render={({ field }) => (
-                                            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-3">
-                                                <FormControl>
-                                                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                                                </FormControl>
-                                                <div className="space-y-1 leading-none">
-                                                    <FormLabel>{item}</FormLabel>
-                                                </div>
-                                            </FormItem>
-                                        )}
-                                    />
-                                ))}
-                            </div>
+                        <div className="grid gap-3">
+                            {relevantChecklist.map(item => (
+                                <FormField
+                                    key={item}
+                                    control={form.control}
+                                    name={`checklist.${item}`}
+                                    render={({ field }) => (
+                                        <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-3">
+                                            <FormControl>
+                                                <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                                            </FormControl>
+                                            <div className="space-y-1 leading-none">
+                                                <FormLabel>{item}</FormLabel>
+                                            </div>
+                                        </FormItem>
+                                    )}
+                                />
+                            ))}
                         </div>
                     </CardContent>
                 </Card>
