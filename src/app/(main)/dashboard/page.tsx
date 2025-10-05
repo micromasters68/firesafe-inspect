@@ -38,6 +38,7 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
+  LabelList,
 } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
@@ -198,21 +199,24 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="pl-2">
             <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-              <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 10 }}>
+              <BarChart accessibilityLayer data={chartData} layout="vertical" margin={{ left: 10, right: 30 }}>
                 <YAxis
                   dataKey="name"
                   type="category"
                   tickLine={false}
                   tickMargin={10}
                   axisLine={false}
-                  tickFormatter={(value) => value.slice(0, 3)}
+                  tickFormatter={(value) => value}
+                  className="fill-muted-foreground"
                 />
                 <XAxis dataKey="value" type="number" hide />
                 <ChartTooltip
                   cursor={false}
                   content={<ChartTooltipContent indicator="dot" />}
                 />
-                <Bar dataKey="value" layout="vertical" radius={5} />
+                <Bar dataKey="value" layout="vertical" radius={5}>
+                    <LabelList dataKey="value" position="right" offset={8} className="fill-foreground" fontSize={12} />
+                </Bar>
               </BarChart>
             </ChartContainer>
           </CardContent>
