@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useActionState } from 'react';
@@ -35,10 +36,11 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useEffect, useState, useRef, useTransition } from 'react';
-import { AlertTriangle, Check, Loader2, Sparkles, Upload } from 'lucide-react';
+import { useEffect, useState, useRef } from 'react';
+import { AlertTriangle, Check, Loader2, Mic, MicOff, Sparkles, Upload } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   extinguisherId: z.string(),
@@ -90,6 +92,10 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const initialState = { message: null, result: null };
   const [state, dispatch, isPending] = useActionState(runComplianceCheck, initialState);
   
+  const [isRecording, setIsRecording] = useState(false);
+  const recognitionRef = useRef<any>(null);
+  const { toast } = useToast();
+  
   const relevantChecklist = checklists[extinguisher.type] || [];
 
   const form = useForm<FormData>({
@@ -105,6 +111,72 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       checklist: relevantChecklist.reduce((acc, item) => ({...acc, [item]: false }), {}),
     },
   });
+
+  useEffect(() => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = true;
+      recognitionRef.current.interimResults = true;
+
+      recognitionRef.current.onresult = (event: any) => {
+        const transcript = Array.from(event.results)
+          .map((result: any) => result[0])
+          .map((result) => result.transcript)
+          .join('');
+        
+        // For interim results, you might want to show them differently
+        // This implementation just appends final results.
+      };
+
+      recognitionRef.current.onend = () => {
+         if (isRecording) {
+            // Restart recognition if it stops unexpectedly
+            recognitionRef.current.start();
+         }
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error('Speech recognition error', event.error);
+        toast({
+            variant: "destructive",
+            title: "Speech Recognition Error",
+            description: event.error,
+        });
+        setIsRecording(false);
+      };
+
+    } else {
+        toast({
+            variant: "destructive",
+            title: "Unsupported Browser",
+            description: "Your browser does not support voice-to-text.",
+        });
+    }
+  }, [isRecording, toast]);
+
+
+  const handleToggleRecording = () => {
+    if (!recognitionRef.current) return;
+
+    if (isRecording) {
+      recognitionRef.current.stop();
+       // Process final result
+      recognitionRef.current.onresult = (event: any) => {
+         const finalTranscript = Array.from(event.results)
+            .map((result: any) => result[0])
+            .map(result => result.transcript)
+            .join('');
+        const currentNotes = form.getValues('notes') || '';
+        form.setValue('notes', (currentNotes + ' ' + finalTranscript).trim());
+      }
+
+    } else {
+      recognitionRef.current.start();
+    }
+    setIsRecording(!isRecording);
+  };
+
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -267,9 +339,22 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Additional Notes</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="Any observations, defects, or comments..." {...field} />
-                    </FormControl>
+                    <div className="relative">
+                        <FormControl>
+                        <Textarea placeholder="Any observations, defects, or comments..." {...field} />
+                        </FormControl>
+                        <Button
+                            type="button"
+                            size="icon"
+                            variant={isRecording ? "destructive" : "outline"}
+                            className="absolute bottom-2 right-2"
+                            onClick={handleToggleRecording}
+                        >
+                            {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                            <span className="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
+                        </Button>
+                    </div>
+                    {isRecording && <FormDescription className='pt-2'>Recording... Speak into your microphone.</FormDescription>}
                     <FormMessage />
                   </FormItem>
                 )}
@@ -325,3 +410,5 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
+
+    
