@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan } from "lucide-react";
+import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -134,6 +134,9 @@ export default function ExtinguishersPage() {
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
                         <DropdownMenuItem asChild>
                           <Link href={`/inspections/${extinguisher.extinguisher_id}`}>Inspect</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            <Link href={`/extinguishers/${extinguisher.extinguisher_id}/qr`}>Show QR Code</Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem>View Details</DropdownMenuItem>
                         <DropdownMenuItem>Edit</DropdownMenuItem>
