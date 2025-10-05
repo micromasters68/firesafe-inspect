@@ -31,11 +31,11 @@ import {
 import { extinguishers } from "@/lib/data";
 import type { InspectionStatus, ExtinguisherType } from "@/lib/types";
 
-const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destructive" | "outline" | "success"> = {
+const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destructive" | "outline" | "success" | "overdue"> = {
   Passed: "success",
   Failed: "destructive",
   Due: "secondary",
-  Overdue: "outline",
+  Overdue: "overdue",
 };
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {

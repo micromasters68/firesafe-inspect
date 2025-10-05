@@ -17,6 +17,8 @@ const badgeVariants = cva(
         outline: "text-foreground",
         success:
           "border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80",
+        overdue:
+            "border-transparent bg-red-800 text-destructive-foreground hover:bg-red-800/80 animate-pulse",
       },
     },
     defaultVariants: {
