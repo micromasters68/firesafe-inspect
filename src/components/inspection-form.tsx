@@ -116,8 +116,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = false; // Changed to false for better control
-      recognitionRef.current.interimResults = false; // Changed to false for final results
+      recognitionRef.current.continuous = false; 
+      recognitionRef.current.interimResults = false;
 
       recognitionRef.current.onresult = (event: any) => {
         const transcript = event.results[event.results.length - 1][0].transcript.trim();
@@ -162,7 +162,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
         });
     }
 
-    // Cleanup function
     return () => {
         if(recognitionRef.current) {
             recognitionRef.current.stop();
@@ -176,6 +175,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
 
     if (isRecording) {
       recognitionRef.current.stop();
+      setIsRecording(false);
     } else {
       recognitionRef.current.start();
       setIsRecording(true);
@@ -195,18 +195,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     }
   }
   
-  const onSubmit = (values: FormData) => {
-    const formData = new FormData();
-    formData.append('extinguisherType', values.extinguisherType);
-    formData.append('lastInspectionDate', values.lastInspectionDate);
-    formData.append('weightReading', values.weightReading);
-    formData.append('pressureGaugeReading', values.pressureGaugeReading);
-    formData.append('location', values.location);
-    formData.append('notes', values.notes || '');
-
-    dispatch(formData);
-  };
-
   useEffect(() => {
     if (state.result) {
         setIsAlertOpen(true);
@@ -218,9 +206,14 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     <>
       <Form {...form}>
         <form 
-          onSubmit={form.handleSubmit(onSubmit)}
+          action={dispatch}
           className="grid gap-6"
         >
+          {/* Hidden inputs to pass data not directly in form fields */}
+            <input type="hidden" {...form.register('extinguisherType')} />
+            <input type="hidden" {...form.register('lastInspectionDate')} />
+            <input type="hidden" {...form.register('location')} />
+
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-6">
                 <Card>
@@ -415,5 +408,3 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
-
-    
