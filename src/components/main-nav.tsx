@@ -52,7 +52,7 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                 isActive={pathname.startsWith(item.href)}
                 tooltip={item.label}
                 >
-                <Link href="#">
+                <Link href={item.href}>
                     <item.icon className="h-4 w-4" />
                     <span>{item.label}</span>
                 </Link>

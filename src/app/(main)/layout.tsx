@@ -24,7 +24,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
           <SidebarHeader>
             <div className="flex items-center gap-2 p-2">
               <Logo className="w-8 h-8 text-primary" />
-              <span className="text-xl font-semibold font-headline">FireSafe Inspect</span>
+              <span className="text-xl font-semibold font-headline">ACME Corp</span>
             </div>
           </SidebarHeader>
           <SidebarContent>
