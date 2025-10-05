@@ -1,0 +1,160 @@
+import Image from "next/image";
+import Link from "next/link";
+import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { extinguishers } from "@/lib/data";
+import type { InspectionStatus, ExtinguisherType } from "@/lib/types";
+
+const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destructive" | "outline"> = {
+  Passed: "default",
+  Failed: "destructive",
+  Due: "outline",
+  Overdue: "secondary",
+};
+
+const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
+  const icons: Record<ExtinguisherType, React.ElementType> = {
+    'CO2': Wind,
+    'Powder': SprayCan,
+    'Water': Droplets,
+  };
+  const Icon = icons[type] || FlameKindling;
+  return <Icon className="h-5 w-5" />;
+};
+
+
+export default function ExtinguishersPage() {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center">
+        <h1 className="text-lg font-semibold md:text-2xl">Extinguishers</h1>
+        <div className="ml-auto flex items-center gap-2">
+          <Button size="sm" className="h-8 gap-1">
+            <PlusCircle className="h-3.5 w-3.5" />
+            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+              Register Extinguisher
+            </span>
+          </Button>
+        </div>
+      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Extinguisher Registry</CardTitle>
+          <CardDescription>
+            Manage your fire extinguishers and view their status.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="hidden w-[100px] sm:table-cell">
+                  <span className="sr-only">Image</span>
+                </TableHead>
+                <TableHead>Identifier</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="hidden md:table-cell">
+                  Last Inspected
+                </TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {extinguishers.map((extinguisher) => (
+                <TableRow key={extinguisher.extinguisher_id}>
+                  <TableCell className="hidden sm:table-cell">
+                    <Image
+                      alt="Extinguisher image"
+                      className="aspect-square rounded-md object-cover"
+                      height="64"
+                      src={extinguisher.photo_url}
+                      width="64"
+                      data-ai-hint="extinguisher photo"
+                    />
+                  </TableCell>
+                  <TableCell className="font-medium">
+                    {extinguisher.extinguisher_id}
+                    <div className="text-sm text-muted-foreground">{extinguisher.location}</div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <ExtinguisherTypeIcon type={extinguisher.type} />
+                      <span>{extinguisher.type}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <Badge variant={statusVariant[extinguisher.status]}>
+                      {extinguisher.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    {extinguisher.last_inspection_date}
+                  </TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          aria-haspopup="true"
+                          size="icon"
+                          variant="ghost"
+                        >
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Toggle menu</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem asChild>
+                          <Link href={`/inspections/${extinguisher.extinguisher_id}`}>Inspect</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>View Details</DropdownMenuItem>
+                        <DropdownMenuItem>Edit</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="text-destructive">
+                          Decommission
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+        <CardFooter>
+          <div className="text-xs text-muted-foreground">
+            Showing <strong>1-{extinguishers.length}</strong> of <strong>{extinguishers.length}</strong>{" "}
+            extinguishers
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}
