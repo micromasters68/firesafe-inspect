@@ -87,10 +87,20 @@ function SubmitButton() {
   );
 }
 
+function SaveButton() {
+    const { pending } = useFormStatus();
+    return (
+        <Button variant="outline" type="submit" disabled={pending}>
+            Save Inspection
+        </Button>
+    )
+}
+
 export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher }) {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const initialState = { message: null, result: null };
   const [state, dispatch] = useActionState(runComplianceCheck, initialState);
   
@@ -122,6 +132,18 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
         form.setValue('photo', file);
     }
   }
+  
+  const handleAnalyze = () => {
+    const formData = new FormData();
+    const values = form.getValues();
+    formData.append('extinguisherType', values.extinguisherType);
+    formData.append('lastInspectionDate', values.lastInspectionDate);
+    formData.append('weightReading', values.weightReading);
+    formData.append('pressureGaugeReading', values.pressureGaugeReading);
+    formData.append('location', values.location);
+    formData.append('notes', values.notes || '');
+    dispatch(formData);
+  };
 
   useEffect(() => {
     if (state.result) {
@@ -133,7 +155,11 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   return (
     <>
       <Form {...form}>
-        <form className="grid gap-6">
+        <form 
+          ref={formRef}
+          className="grid gap-6"
+          onSubmit={(e) => { e.preventDefault(); /* Default submit handled by buttons */ }}
+        >
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-6">
                 <Card>
@@ -294,15 +320,10 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
           
           <div className="flex justify-end gap-2">
             <Button variant="outline">Save Inspection</Button>
-            <form action={dispatch}>
-                <input type="hidden" name="extinguisherType" value={form.getValues('extinguisherType')} />
-                <input type="hidden" name="lastInspectionDate" value={form.getValues('lastInspectionDate')} />
-                <input type="hidden" name="weightReading" value={form.getValues('weightReading')} />
-                <input type="hidden" name="pressureGaugeReading" value={form.getValues('pressureGaugeReading')} />
-                <input type="hidden" name="location" value={form.getValues('location')} />
-                <input type="hidden" name="notes" value={form.getValues('notes')} />
-                <SubmitButton />
-            </form>
+            <Button onClick={form.handleSubmit(handleAnalyze)}>
+                <Sparkles className="mr-2 h-4 w-4" />
+                Analyze with AI
+            </Button>
           </div>
 
         </form>
@@ -336,5 +357,3 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
-
-    
