@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -91,7 +91,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const initialState = { message: null, result: null };
-  const [state, dispatch] = useFormState(runComplianceCheck, initialState);
+  const [state, dispatch] = useActionState(runComplianceCheck, initialState);
   
   const typeSpecificChecklist = checklists[extinguisher.type];
   const allChecklistItems = [...commonChecklist, ...typeSpecificChecklist];
@@ -335,5 +335,3 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
-
-    
