@@ -5,6 +5,7 @@ export interface Extinguisher {
   extinguisher_id: string;
   type: ExtinguisherType;
   location: string;
+  capacity: string;
   rating: string;
   rechargeable: boolean;
   photo_url: string;

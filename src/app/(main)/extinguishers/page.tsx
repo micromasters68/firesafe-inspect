@@ -86,6 +86,7 @@ export default function ExtinguishersPage() {
                 </TableHead>
                 <TableHead>Identifier</TableHead>
                 <TableHead>Type</TableHead>
+                <TableHead>Capacity</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="hidden md:table-cell">
                   Last Inspected
@@ -118,6 +119,7 @@ export default function ExtinguishersPage() {
                       <span>{extinguisher.type}</span>
                     </div>
                   </TableCell>
+                  <TableCell>{extinguisher.capacity}</TableCell>
                   <TableCell>
                     <Badge variant={statusVariant[extinguisher.status]}>
                       {extinguisher.status}
