@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useContext, useRef } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,9 +8,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Upload } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { SettingsContext } from '../layout';
 
 export default function SettingsPage() {
-  const [logoPreview, setLogoPreview] = useState<string | null>('https://picsum.photos/seed/logo/100/100');
+  const { customerName, setCustomerName, logo, setLogo } = useContext(SettingsContext);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -19,14 +20,14 @@ export default function SettingsPage() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setLogoPreview(reader.result as string);
+        setLogo(reader.result as string);
       };
       reader.readAsDataURL(file);
     }
   };
 
   const handleSave = () => {
-    // In a real app, you would save the customer name and upload the logo file.
+    // In a real app, you would save these settings to a persistent store.
     toast({
         title: "Settings Saved",
         description: "Your customer name and logo have been updated.",
@@ -46,14 +47,19 @@ export default function SettingsPage() {
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="customer-name">Customer Name</Label>
-            <Input id="customer-name" placeholder="Enter customer name" defaultValue="ACME Corp" />
+            <Input 
+              id="customer-name" 
+              placeholder="Enter customer name" 
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+            />
           </div>
           <div className="space-y-2">
             <Label>Customer Logo</Label>
             <div className="flex items-center gap-4">
-                {logoPreview && (
+                {logo && (
                     <Image
-                        src={logoPreview}
+                        src={logo}
                         alt="Logo preview"
                         width={80}
                         height={80}
