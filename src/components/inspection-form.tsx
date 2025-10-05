@@ -137,6 +137,11 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       };
 
       recognitionRef.current.onerror = (event: any) => {
+        if (event.error === 'aborted') {
+            console.log('Speech recognition aborted.');
+            setIsRecording(false);
+            return;
+        }
         console.error('Speech recognition error', event.error);
         toast({
             variant: "destructive",
@@ -410,5 +415,3 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
-
-    
