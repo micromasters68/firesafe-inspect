@@ -25,7 +25,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon } from "lucide-react";
+import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -47,15 +47,14 @@ const passedInspections = extinguishers.filter(e => e.status === 'Passed').lengt
 const failedInspections = extinguishers.filter(e => e.status === 'Failed').length;
 const dueInspections = extinguishers.filter(e => e.status === 'Due').length;
 const overdueInspections = extinguishers.filter(e => e.status === 'Overdue').length;
-const pendingInspections = dueInspections + overdueInspections;
-const lastChecked = passedInspections + failedInspections;
 
 
 const summaryCards = [
   { title: "Total Extinguishers", value: totalExtinguishers, icon: Package, color: "text-blue-500" },
-  { title: "Pending to Check", value: pendingInspections, icon: CalendarClock, color: "text-yellow-500" },
   { title: "Passed", value: passedInspections, icon: CheckCircle, color: "text-green-500" },
   { title: "Failed", value: failedInspections, icon: XCircle, color: "text-destructive" },
+  { title: "Due", value: dueInspections, icon: Hourglass, color: "text-gray-500" },
+  { title: "Overdue", value: overdueInspections, icon: AlertCircle, color: "text-red-800" },
 ];
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
@@ -71,7 +70,8 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
 const chartData = [
   { name: 'Passed', value: passedInspections, fill: "hsl(var(--chart-2))" },
   { name: 'Failed', value: failedInspections, fill: "hsl(var(--destructive))" },
-  { name: 'Pending', value: pendingInspections, fill: "hsl(var(--chart-4))" },
+  { name: 'Due', value: dueInspections, fill: "hsl(var(--secondary-foreground))" },
+  { name: 'Overdue', value: overdueInspections, fill: "hsl(var(--chart-5))" },
 ];
 
 const chartConfig = {
@@ -86,9 +86,13 @@ const chartConfig = {
     label: "Failed",
     color: "hsl(var(--destructive))",
   },
-  Pending: {
-    label: "Pending",
-    color: "hsl(var(--chart-4))",
+  Due: {
+    label: "Due",
+    color: "hsl(var(--secondary-foreground))",
+  },
+   Overdue: {
+    label: "Overdue",
+    color: "hsl(var(--chart-5))",
   },
 }
 
@@ -124,7 +128,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-5">
         {summaryCards.map((card) => (
           <Card key={card.title}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
