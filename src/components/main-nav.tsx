@@ -11,10 +11,10 @@ import {
 import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User, Shield } from 'lucide-react';
 
 const menuItems = [
-  { href: '/dashboard', label: 'Supervisor View', icon: LayoutDashboard },
-  { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
-  { href: '/technician', label: 'Technician View', icon: User },
   { href: '/admin', label: 'Admin View', icon: Shield },
+  { href: '/dashboard', label: 'Supervisor View', icon: LayoutDashboard },
+  { href: '/technician', label: 'Technician View', icon: User },
+  { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
   { href: '/reports', label: 'Reports', icon: FileText },
 ];
 
