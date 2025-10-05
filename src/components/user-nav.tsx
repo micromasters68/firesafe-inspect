@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { users } from '@/lib/data';
 import Link from 'next/link';
+import { Logo } from './logo';
 
 export function UserNav() {
   const user = users.find((u) => u.role === 'supervisor'); // Mock: get supervisor user
@@ -27,8 +28,7 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-9 w-9">
-            <AvatarImage src={user.avatar} alt={`@${user.name}`} />
-            <AvatarFallback>{userInitials}</AvatarFallback>
+            <Logo className="h-8 w-8 text-primary" />
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
