@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode } from "lucide-react";
+import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,6 +54,14 @@ export default function ExtinguishersPage() {
       <div className="flex items-center">
         <h1 className="text-lg font-semibold md:text-2xl">Extinguishers</h1>
         <div className="ml-auto flex items-center gap-2">
+            <Button size="sm" variant="outline" className="h-8 gap-1" asChild>
+                <Link href="/scan">
+                    <ScanLine className="h-3.5 w-3.5" />
+                    <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                        Scan
+                    </span>
+                </Link>
+            </Button>
           <Button size="sm" className="h-8 gap-1">
             <PlusCircle className="h-3.5 w-3.5" />
             <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
