@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useActionState } from 'react';
@@ -37,10 +38,17 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useEffect, useState, useRef } from 'react';
-import { AlertTriangle, Check, Loader2, Mic, MicOff, Sparkles, Upload } from 'lucide-react';
+import { AlertTriangle, Check, Languages, Loader2, Mic, MicOff, Sparkles, Upload } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
 const formSchema = z.object({
   extinguisherId: z.string(),
@@ -85,6 +93,18 @@ const checklists: Record<ExtinguisherType, string[]> = {
   ],
 };
 
+const languages = [
+    { value: 'en-IN', label: 'English' },
+    { value: 'hi-IN', label: 'Hindi' },
+    { value: 'te-IN', label: 'Telugu' },
+    { value: 'ta-IN', label: 'Tamil' },
+    { value: 'kn-IN', label: 'Kannada' },
+    { value: 'ml-IN', label: 'Malayalam' },
+    { value: 'bn-IN', label: 'Bengali' },
+    { value: 'mr-IN', label: 'Marathi' },
+];
+
+
 export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher }) {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
@@ -93,6 +113,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const [state, dispatch, isPending] = useActionState(runComplianceCheck, initialState);
   
   const [isRecording, setIsRecording] = useState(false);
+  const [recognitionLang, setRecognitionLang] = useState('en-IN');
   const recognitionRef = useRef<any>(null);
   const { toast } = useToast();
   
@@ -118,6 +139,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       recognitionRef.current = new SpeechRecognition();
       recognitionRef.current.continuous = false; 
       recognitionRef.current.interimResults = false;
+      recognitionRef.current.lang = recognitionLang;
 
       recognitionRef.current.onresult = (event: any) => {
         const transcript = event.results[event.results.length - 1][0].transcript.trim();
@@ -133,7 +155,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
 
       recognitionRef.current.onerror = (event: any) => {
         if (event.error === 'aborted') {
-            console.log('Speech recognition aborted.');
             setIsRecording(false);
             return;
         }
@@ -167,7 +188,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
             recognitionRef.current.stop();
         }
     }
-  }, [toast, form]);
+  }, [toast, form, recognitionLang]);
 
 
   const handleToggleRecording = () => {
@@ -177,6 +198,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       recognitionRef.current.stop();
       setIsRecording(false);
     } else {
+      recognitionRef.current.lang = recognitionLang;
       recognitionRef.current.start();
       setIsRecording(true);
     }
@@ -339,20 +361,34 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                     <FormLabel>Additional Notes</FormLabel>
                     <div className="relative">
                         <FormControl>
-                        <Textarea placeholder="Any observations, defects, or comments..." {...field} />
+                        <Textarea placeholder="Any observations, defects, or comments..." {...field} className="pr-20"/>
                         </FormControl>
-                        <Button
-                            type="button"
-                            size="icon"
-                            variant={isRecording ? "destructive" : "outline"}
-                            className="absolute bottom-2 right-2"
-                            onClick={handleToggleRecording}
-                        >
-                            {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-                            <span className="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
-                        </Button>
+                        <div className="absolute bottom-2 right-2 flex items-center gap-2">
+                             <Select value={recognitionLang} onValueChange={setRecognitionLang}>
+                                <SelectTrigger className="w-auto h-8 px-2">
+                                    <Languages className="h-4 w-4" />
+                                </SelectTrigger>
+                                <SelectContent align="end">
+                                    {languages.map(lang => (
+                                        <SelectItem key={lang.value} value={lang.value}>
+                                            {lang.label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <Button
+                                type="button"
+                                size="icon"
+                                variant={isRecording ? "destructive" : "outline"}
+                                className="h-8 w-8"
+                                onClick={handleToggleRecording}
+                            >
+                                {isRecording ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                                <span className="sr-only">{isRecording ? 'Stop recording' : 'Start recording'}</span>
+                            </Button>
+                        </div>
                     </div>
-                    {isRecording && <FormDescription className='pt-2'>Recording... Speak into your microphone.</FormDescription>}
+                    {isRecording && <FormDescription className='pt-2'>Recording in {languages.find(l => l.value === recognitionLang)?.label}... Speak into your microphone.</FormDescription>}
                     <FormMessage />
                   </FormItem>
                 )}
