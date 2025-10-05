@@ -1,3 +1,5 @@
+
+'use client';
 import {
   Card,
   CardContent,
@@ -16,11 +18,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { AlertCircle, CheckCircle, FlameKindling, Wind, Droplets, SprayCan, Wrench } from "lucide-react";
+import { AlertCircle, CheckCircle, FlameKindling, Wind, Droplets, SprayCan, Wrench, Map } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { UserNav } from "@/components/user-nav";
+import Image from "next/image";
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
   const icons: Record<ExtinguisherType, React.ElementType> = {
@@ -78,55 +81,80 @@ export default function TechnicianPage() {
         ))}
       </div>
       
-      <Card>
-        <CardHeader>
-          <CardTitle>Your Assigned Inspections</CardTitle>
-          <CardDescription>
-            A list of all fire extinguishers assigned to you for inspection.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Extinguisher</TableHead>
-                <TableHead className="hidden sm:table-cell">Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden md:table-cell">Last Inspected</TableHead>
-                <TableHead className="text-right">Action</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {extinguishers
-                .filter(ext => inspections.some(i => i.extinguisher_id === ext.extinguisher_id && i.technician_uid === technician.uid))
-                .map((extinguisher) => (
-                <TableRow key={extinguisher.extinguisher_id}>
-                  <TableCell>
-                    <div className="font-medium">{extinguisher?.extinguisher_id}</div>
-                    <div className="hidden text-sm text-muted-foreground md:inline">
-                      {extinguisher?.location}
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell">
-                    {extinguisher && <ExtinguisherTypeIcon type={extinguisher.type} />}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={extinguisher.status === 'Passed' ? 'default': extinguisher.status === 'Failed' ? 'destructive' : 'secondary'}>
-                      {extinguisher.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">{extinguisher.last_inspection_date}</TableCell>
-                  <TableCell className="text-right">
-                    <Button asChild size="sm">
-                        <Link href={`/inspections/${extinguisher.extinguisher_id}`}>Inspect</Link>
-                    </Button>
-                  </TableCell>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>Your Assigned Inspections</CardTitle>
+            <CardDescription>
+              A list of all fire extinguishers assigned to you for inspection.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Extinguisher</TableHead>
+                  <TableHead className="hidden sm:table-cell">Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden md:table-cell">Last Inspected</TableHead>
+                  <TableHead className="text-right">Action</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+              </TableHeader>
+              <TableBody>
+                {extinguishers
+                  .filter(ext => inspections.some(i => i.extinguisher_id === ext.extinguisher_id && i.technician_uid === technician.uid))
+                  .map((extinguisher) => (
+                  <TableRow key={extinguisher.extinguisher_id}>
+                    <TableCell>
+                      <div className="font-medium">{extinguisher?.extinguisher_id}</div>
+                      <div className="hidden text-sm text-muted-foreground md:inline">
+                        {extinguisher?.location}
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      {extinguisher && <ExtinguisherTypeIcon type={extinguisher.type} />}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={extinguisher.status === 'Passed' ? 'default': extinguisher.status === 'Failed' ? 'destructive' : 'secondary'}>
+                        {extinguisher.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">{extinguisher.last_inspection_date}</TableCell>
+                    <TableCell className="text-right">
+                      <Button asChild size="sm">
+                          <Link href={`/inspections/${extinguisher.extinguisher_id}`}>Inspect</Link>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div className="grid gap-2">
+                    <CardTitle>Extinguisher Locations</CardTitle>
+                    <CardDescription>
+                    A map of your assigned extinguisher locations.
+                    </CardDescription>
+                </div>
+                <Map className="h-6 w-6 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <div className="relative w-full h-80 rounded-lg overflow-hidden">
+                    <Image 
+                        src="https://picsum.photos/seed/map/800/600" 
+                        alt="Map of extinguisher locations" 
+                        layout="fill" 
+                        objectFit="cover"
+                        data-ai-hint="site map"
+                    />
+                </div>
+            </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
