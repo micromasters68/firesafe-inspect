@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine } from "lucide-react";
@@ -87,10 +88,8 @@ export default function ExtinguishersPage() {
                 <TableHead>Identifier</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Capacity</TableHead>
+                <TableHead>Last Inspected</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="hidden md:table-cell">
-                  Last Inspected
-                </TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -121,12 +120,12 @@ export default function ExtinguishersPage() {
                   </TableCell>
                   <TableCell>{extinguisher.capacity}</TableCell>
                   <TableCell>
+                    {extinguisher.last_inspection_date}
+                  </TableCell>
+                  <TableCell>
                     <Badge variant={statusVariant[extinguisher.status]}>
                       {extinguisher.status}
                     </Badge>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    {extinguisher.last_inspection_date}
                   </TableCell>
                   <TableCell>
                     <DropdownMenu>
