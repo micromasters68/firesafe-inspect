@@ -38,7 +38,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useEffect, useState, useRef } from 'react';
-import { AlertTriangle, Check, Languages, Loader2, Mic, MicOff, Sparkles, Upload } from 'lucide-react';
+import { AlertTriangle, Camera, Check, Languages, Loader2, Mic, MicOff, Sparkles, Upload } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
@@ -49,6 +49,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { CameraCaptureDialog } from './camera-capture-dialog';
 
 const formSchema = z.object({
   extinguisherId: z.string(),
@@ -107,6 +108,7 @@ const languages = [
 
 export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher }) {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const [isCameraDialogOpen, setIsCameraDialogOpen] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const initialState = { message: null, result: null };
@@ -216,6 +218,17 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
         form.setValue('photo', file);
     }
   }
+
+  const handleCapture = (dataUri: string) => {
+    setPhotoPreview(dataUri);
+    // Convert base64 to a Blob so it can be handled like a file
+    fetch(dataUri)
+      .then(res => res.blob())
+      .then(blob => {
+        const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+        form.setValue('photo', file);
+      });
+  }
   
   useEffect(() => {
     if (state.result) {
@@ -277,7 +290,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                 <Card>
                     <CardHeader>
                         <CardTitle>Photo Evidence</CardTitle>
-                        <CardDescription>Upload a photo of the extinguisher&apos;s condition.</CardDescription>
+                        <CardDescription>Upload a photo of the extinguisher's condition.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <FormField
@@ -286,21 +299,28 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                         render={({ field }) => (
                             <FormItem>
                             <FormControl>
-                                <div 
-                                    className="relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted"
-                                    onClick={() => fileInputRef.current?.click()}
-                                >
+                                <div className="relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg bg-muted/50">
                                 {photoPreview ? (
                                     <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="contain" className="rounded-lg" />
                                 ) : (
-                                    <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                        <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                                        <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                        <p className="text-xs text-muted-foreground">PNG, JPG or GIF (MAX. 800x400px)</p>
+                                    <div className="text-center p-4">
+                                        <p className="mb-2 text-sm text-muted-foreground">
+                                            No photo selected.
+                                        </p>
                                     </div>
                                 )}
                                 </div>
                             </FormControl>
+                             <div className="flex gap-2 mt-2">
+                                <Button type="button" variant="outline" className="w-full" onClick={() => fileInputRef.current?.click()}>
+                                    <Upload className="mr-2 h-4 w-4" />
+                                    Upload File
+                                </Button>
+                                <Button type="button" variant="outline" className="w-full" onClick={() => setIsCameraDialogOpen(true)}>
+                                    <Camera className="mr-2 h-4 w-4" />
+                                    Take Photo
+                                </Button>
+                            </div>
                             <Input 
                                 type="file" 
                                 ref={fileInputRef}
@@ -441,6 +461,11 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
+        <CameraCaptureDialog 
+            isOpen={isCameraDialogOpen}
+            onClose={() => setIsCameraDialogOpen(false)}
+            onCapture={handleCapture}
+        />
     </>
   );
 }
