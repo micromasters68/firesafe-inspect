@@ -1,7 +1,6 @@
 'use client';
 
 import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -36,7 +35,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useTransition } from 'react';
 import { AlertTriangle, Check, Loader2, Sparkles, Upload } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Image from 'next/image';
@@ -68,42 +67,14 @@ const commonChecklist = [
   'Exterior cleaned',
 ];
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending}>
-      {pending ? (
-        <>
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Analyzing...
-        </>
-      ) : (
-        <>
-          <Sparkles className="mr-2 h-4 w-4" />
-          Analyze with AI
-        </>
-      )}
-    </Button>
-  );
-}
-
-function SaveButton() {
-    const { pending } = useFormStatus();
-    return (
-        <Button variant="outline" type="submit" disabled={pending}>
-            Save Inspection
-        </Button>
-    )
-}
-
 export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher }) {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
   const initialState = { message: null, result: null };
   const [state, dispatch] = useActionState(runComplianceCheck, initialState);
-  
+  const [isPending, startTransition] = useTransition();
+
   const typeSpecificChecklist = checklists[extinguisher.type];
   const allChecklistItems = [...commonChecklist, ...typeSpecificChecklist];
 
@@ -142,7 +113,10 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     formData.append('pressureGaugeReading', values.pressureGaugeReading);
     formData.append('location', values.location);
     formData.append('notes', values.notes || '');
-    dispatch(formData);
+
+    startTransition(() => {
+        dispatch(formData);
+    });
   };
 
   useEffect(() => {
@@ -156,9 +130,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     <>
       <Form {...form}>
         <form 
-          ref={formRef}
           className="grid gap-6"
-          onSubmit={(e) => { e.preventDefault(); /* Default submit handled by buttons */ }}
+          onSubmit={form.handleSubmit(handleAnalyze)}
         >
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-6">
@@ -320,9 +293,18 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
           
           <div className="flex justify-end gap-2">
             <Button variant="outline">Save Inspection</Button>
-            <Button onClick={form.handleSubmit(handleAnalyze)}>
-                <Sparkles className="mr-2 h-4 w-4" />
-                Analyze with AI
+            <Button type="submit" disabled={isPending}>
+              {isPending ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Analyzing...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Analyze with AI
+                </>
+              )}
             </Button>
           </div>
 
