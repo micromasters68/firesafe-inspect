@@ -95,7 +95,7 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold md:text-2xl">Dashboard</h1>
+        <h1 className="text-lg font-semibold md:text-2xl">Supervisor Dashboard</h1>
         <Button asChild>
           <Link href="/reports">
             <File className="h-4 w-4 mr-2" />
