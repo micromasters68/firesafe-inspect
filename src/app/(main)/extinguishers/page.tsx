@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/table";
 import { extinguishers } from "@/lib/data";
 import type { InspectionStatus, ExtinguisherType } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destructive" | "outline" | "success" | "overdue"> = {
   Passed: "success",
@@ -37,6 +38,13 @@ const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destruc
   Due: "secondary",
   Overdue: "overdue",
 };
+
+const rowStatusClass: Record<InspectionStatus, string> = {
+    Passed: "",
+    Failed: "bg-destructive/10 hover:bg-destructive/20",
+    Overdue: "bg-destructive/10 hover:bg-destructive/20",
+    Due: "bg-secondary/80 hover:bg-secondary",
+}
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
   const icons: Record<ExtinguisherType, React.ElementType> = {
@@ -97,7 +105,7 @@ export default function ExtinguishersPage() {
             </TableHeader>
             <TableBody>
               {extinguishers.map((extinguisher) => (
-                <TableRow key={extinguisher.extinguisher_id}>
+                <TableRow key={extinguisher.extinguisher_id} className={cn(rowStatusClass[extinguisher.status])}>
                   <TableCell className="hidden sm:table-cell">
                     <Image
                       alt="Extinguisher image"
