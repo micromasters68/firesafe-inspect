@@ -50,11 +50,11 @@ const overdueInspections = extinguishers.filter(e => e.status === 'Overdue').len
 
 
 const summaryCards = [
-  { title: "Total Extinguishers", value: totalExtinguishers, icon: Package, color: "text-blue-500" },
-  { title: "Passed", value: passedInspections, icon: CheckCircle, color: "text-green-500" },
-  { title: "Failed", value: failedInspections, icon: XCircle, color: "text-destructive" },
-  { title: "Due", value: dueInspections, icon: Hourglass, color: "text-gray-500" },
-  { title: "Overdue", value: overdueInspections, icon: AlertCircle, color: "text-red-800" },
+  { title: "Total Extinguishers", value: totalExtinguishers, icon: Package, color: "text-blue-500", status: 'all' },
+  { title: "Passed", value: passedInspections, icon: CheckCircle, color: "text-green-500", status: 'Passed' },
+  { title: "Failed", value: failedInspections, icon: XCircle, color: "text-destructive", status: 'Failed' },
+  { title: "Due", value: dueInspections, icon: Hourglass, color: "text-gray-500", status: 'Due' },
+  { title: "Overdue", value: overdueInspections, icon: AlertCircle, color: "text-red-800", status: 'Overdue' },
 ];
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
@@ -130,15 +130,17 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-5">
         {summaryCards.map((card) => (
-          <Card key={card.title}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
-              <card.icon className={cn("h-4 w-4 text-muted-foreground", card.color)} />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{card.value}</div>
-            </CardContent>
-          </Card>
+          <Link key={card.title} href={`/extinguishers?status=${card.status}`}>
+            <Card className="hover:bg-card/80 transition-colors">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
+                <card.icon className={cn("h-4 w-4 text-muted-foreground", card.color)} />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{card.value}</div>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
 

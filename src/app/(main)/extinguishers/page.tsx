@@ -1,6 +1,8 @@
 
+'use client';
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from 'next/navigation'
 import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -58,6 +60,16 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
 
 
 export default function ExtinguishersPage() {
+  const searchParams = useSearchParams();
+  const statusFilter = searchParams.get('status');
+
+  const filteredExtinguishers = extinguishers.filter(extinguisher => {
+    if (!statusFilter || statusFilter === 'all') {
+      return true;
+    }
+    return extinguisher.status === statusFilter;
+  });
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center">
@@ -83,7 +95,7 @@ export default function ExtinguishersPage() {
         <CardHeader>
           <CardTitle>Extinguisher Registry</CardTitle>
           <CardDescription>
-            Manage your fire extinguishers and view their status.
+            Manage your fire extinguishers and view their status. {statusFilter && statusFilter !== 'all' && `(Filtered by: ${statusFilter})`}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -104,7 +116,7 @@ export default function ExtinguishersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {extinguishers.map((extinguisher) => (
+              {filteredExtinguishers.map((extinguisher) => (
                 <TableRow key={extinguisher.extinguisher_id} className={cn(rowStatusClass[extinguisher.status])}>
                   <TableCell className="hidden sm:table-cell">
                     <Image
@@ -171,7 +183,7 @@ export default function ExtinguishersPage() {
         </CardContent>
         <CardFooter>
           <div className="text-xs text-muted-foreground">
-            Showing <strong>1-{extinguishers.length}</strong> of <strong>{extinguishers.length}</strong>{" "}
+            Showing <strong>1-{filteredExtinguishers.length}</strong> of <strong>{extinguishers.length}</strong>{" "}
             extinguishers
           </div>
         </CardFooter>
