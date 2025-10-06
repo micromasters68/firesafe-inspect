@@ -22,8 +22,9 @@ import { AlertCircle, CheckCircle, FlameKindling, Wind, Droplets, SprayCan, Wren
 import type { ExtinguisherType } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { UserNav } from "@/components/user-nav";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
   const icons: Record<ExtinguisherType, React.ElementType> = {
@@ -35,7 +36,17 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
   return <Icon className="h-4 w-4 text-muted-foreground" />;
 };
 
+const statusVariant: Record<InspectionStatus, "default" | "secondary" | "destructive" | "outline" | "success" | "overdue"> = {
+  Passed: "success",
+  Failed: "destructive",
+  Due: "secondary",
+  Overdue: "overdue",
+};
+
 export default function TechnicianPage() {
+  const searchParams = useSearchParams();
+  const statusFilter = searchParams.get('status');
+
   // Mocking a logged-in technician. In a real app, this would come from auth.
   const technician = users.find(u => u.role === 'technician');
   
@@ -43,20 +54,26 @@ export default function TechnicianPage() {
     return <div className="p-4">Technician user not found.</div>;
   }
 
-  const technicianInspections = inspections.filter(i => i.technician_uid === technician.uid);
-  const overdueInspections = technicianInspections.filter(i => {
-      const ext = extinguishers.find(e => e.extinguisher_id === i.extinguisher_id);
-      return ext?.status === 'Overdue';
-  }).length;
-  const passedInspections = technicianInspections.filter(i => i.status === 'Passed').length;
+  const assignedExtinguishers = extinguishers.filter(ext => 
+    inspections.some(i => i.extinguisher_id === ext.extinguisher_id && i.technician_uid === technician.uid)
+  );
+
+  const assignedInspectionsCount = assignedExtinguishers.length;
+  const overdueInspectionsCount = assignedExtinguishers.filter(e => e.status === 'Overdue').length;
+  const passedInspectionsCount = assignedExtinguishers.filter(e => e.status === 'Passed').length;
 
   const summaryCards = [
-    { title: "Assigned Inspections", value: technicianInspections.length, icon: Wrench, color: "text-blue-500" },
-    { title: "Overdue", value: overdueInspections, icon: AlertCircle, color: "text-red-500" },
-    { title: "Recently Passed", value: passedInspections, icon: CheckCircle, color: "text-green-500" },
+    { title: "Assigned", value: assignedInspectionsCount, icon: Wrench, color: "text-blue-500", status: 'all' },
+    { title: "Overdue", value: overdueInspectionsCount, icon: AlertCircle, color: "text-red-500", status: 'Overdue' },
+    { title: "Passed", value: passedInspectionsCount, icon: CheckCircle, color: "text-green-500", status: 'Passed' },
   ];
-  
-  const getExtinguisher = (id: string) => extinguishers.find(e => e.extinguisher_id === id);
+
+  const filteredExtinguishers = assignedExtinguishers.filter(extinguisher => {
+    if (!statusFilter || statusFilter === 'all') {
+      return true;
+    }
+    return extinguisher.status === statusFilter;
+  });
 
   return (
     <div className="flex flex-col gap-8">
@@ -69,15 +86,17 @@ export default function TechnicianPage() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {summaryCards.map((card) => (
-          <Card key={card.title}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
-              <card.icon className={`h-4 w-4 text-muted-foreground ${card.color}`} />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{card.value}</div>
-            </CardContent>
-          </Card>
+          <Link key={card.title} href={`/technician?status=${card.status}`}>
+            <Card className="hover:bg-card/80 transition-colors">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
+                <card.icon className={cn(`h-4 w-4 text-muted-foreground`, card.color)} />
+                </CardHeader>
+                <CardContent>
+                <div className="text-2xl font-bold">{card.value}</div>
+                </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
       
@@ -86,7 +105,7 @@ export default function TechnicianPage() {
           <CardHeader>
             <CardTitle>Your Assigned Inspections</CardTitle>
             <CardDescription>
-              A list of all fire extinguishers assigned to you for inspection.
+              A list of all fire extinguishers assigned to you. {statusFilter && statusFilter !== 'all' && `(Filtered by: ${statusFilter})`}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -101,9 +120,7 @@ export default function TechnicianPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {extinguishers
-                  .filter(ext => inspections.some(i => i.extinguisher_id === ext.extinguisher_id && i.technician_uid === technician.uid))
-                  .map((extinguisher) => (
+                {filteredExtinguishers.map((extinguisher) => (
                   <TableRow key={extinguisher.extinguisher_id}>
                     <TableCell>
                       <div className="font-medium">{extinguisher?.extinguisher_id}</div>
@@ -115,7 +132,7 @@ export default function TechnicianPage() {
                       {extinguisher && <ExtinguisherTypeIcon type={extinguisher.type} />}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={extinguisher.status === 'Passed' ? 'default': extinguisher.status === 'Failed' ? 'destructive' : 'secondary'}>
+                      <Badge variant={statusVariant[extinguisher.status]}>
                         {extinguisher.status}
                       </Badge>
                     </TableCell>

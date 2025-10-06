@@ -30,7 +30,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { extinguishers } from "@/lib/data";
+import { extinguishers, inspections, users } from "@/lib/data";
 import type { InspectionStatus, ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -62,13 +62,27 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
 export default function ExtinguishersPage() {
   const searchParams = useSearchParams();
   const statusFilter = searchParams.get('status');
+  const technicianFilter = searchParams.get('technician');
 
-  const filteredExtinguishers = extinguishers.filter(extinguisher => {
-    if (!statusFilter || statusFilter === 'all') {
-      return true;
-    }
-    return extinguisher.status === statusFilter;
-  });
+  let filteredExtinguishers = extinguishers;
+
+  if (technicianFilter) {
+    filteredExtinguishers = filteredExtinguishers.filter(ext =>
+      inspections.some(i => i.extinguisher_id === ext.extinguisher_id && i.technician_uid === technicianFilter)
+    );
+  }
+
+  if (statusFilter && statusFilter !== 'all') {
+    filteredExtinguishers = filteredExtinguishers.filter(extinguisher => {
+      return extinguisher.status === statusFilter;
+    });
+  }
+
+  const technician = technicianFilter ? users.find(u => u.uid === technicianFilter) : null;
+  const description = technician 
+    ? `Manage extinguishers assigned to ${technician.name}.` 
+    : "Manage your fire extinguishers and view their status.";
+  const filterText = statusFilter && statusFilter !== 'all' ? `(Filtered by: ${statusFilter})` : '';
 
   return (
     <div className="flex flex-col gap-4">
@@ -95,7 +109,7 @@ export default function ExtinguishersPage() {
         <CardHeader>
           <CardTitle>Extinguisher Registry</CardTitle>
           <CardDescription>
-            Manage your fire extinguishers and view their status. {statusFilter && statusFilter !== 'all' && `(Filtered by: ${statusFilter})`}
+            {description} {filterText}
           </CardDescription>
         </CardHeader>
         <CardContent>
