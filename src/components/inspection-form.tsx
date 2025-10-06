@@ -2,7 +2,7 @@
 'use client';
 
 import { useActionState } from 'react';
-import { useForm } from 'react';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import type { Extinguisher, ExtinguisherType } from '@/lib/types';
@@ -481,5 +481,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
         />
     </>
   );
+
+    
 
     
