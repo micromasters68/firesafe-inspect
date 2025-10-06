@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect, useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -36,8 +36,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useEffect, useState, useRef } from 'react';
-import { AlertTriangle, Camera, Check, Languages, Loader2, Mic, MicOff, Sparkles, Upload } from 'lucide-react';
+import { AlertTriangle, Camera, Check, Languages, Loader2, Mic, MicOff, Sparkles, Upload, Clock, MapPin } from 'lucide-react';
 import { Separator } from './ui/separator';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
@@ -55,6 +54,8 @@ const formSchema = z.object({
   extinguisherType: z.string(),
   location: z.string(),
   lastInspectionDate: z.string(),
+  inspectionDateTime: z.string(),
+  gpsCoordinates: z.string(),
   weightReading: z.string().min(1, 'Weight reading is required'),
   pressureGaugeReading: z.string().min(1, 'Pressure reading is required'),
   notes: z.string().optional(),
@@ -118,6 +119,9 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const recognitionRef = useRef<any>(null);
   const { toast } = useToast();
   
+  const [dateTime, setDateTime] = useState<string | null>(null);
+  const [gpsCoords, setGpsCoords] = useState<string | null>(null);
+
   const relevantChecklist = checklists[extinguisher.type] || [];
 
   const form = useForm<FormData>({
@@ -127,12 +131,44 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       extinguisherType: extinguisher.type,
       location: extinguisher.location,
       lastInspectionDate: extinguisher.last_inspection_date,
+      inspectionDateTime: '',
+      gpsCoordinates: '',
       weightReading: '',
       pressureGaugeReading: '',
       notes: '',
       checklist: relevantChecklist.reduce((acc, item) => ({...acc, [item]: false }), {}),
     },
   });
+
+  useEffect(() => {
+    const currentDateTime = new Date().toLocaleString();
+    setDateTime(currentDateTime);
+    form.setValue('inspectionDateTime', currentDateTime);
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const coords = `${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`;
+          setGpsCoords(coords);
+          form.setValue('gpsCoordinates', coords);
+        },
+        (error) => {
+          console.error("Geolocation error:", error);
+          setGpsCoords('Unavailable');
+          form.setValue('gpsCoordinates', 'Unavailable');
+           toast({
+            variant: "destructive",
+            title: "GPS Error",
+            description: "Could not retrieve GPS coordinates. Please ensure location services are enabled.",
+        });
+        }
+      );
+    } else {
+        setGpsCoords('Not supported');
+        form.setValue('gpsCoordinates', 'Not supported');
+    }
+  }, [form, toast]);
+
 
   useEffect(() => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -259,6 +295,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
             <input type="hidden" {...form.register('extinguisherType')} />
             <input type="hidden" {...form.register('lastInspectionDate')} />
             <input type="hidden" {...form.register('location')} />
+            <input type="hidden" {...form.register('inspectionDateTime')} />
+            <input type="hidden" {...form.register('gpsCoordinates')} />
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-6">
@@ -270,6 +308,23 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                     </CardDescription>
                     </CardHeader>
                     <CardContent className="grid gap-4">
+                     <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="flex items-center space-x-2">
+                            <Clock className="h-5 w-5 text-muted-foreground" />
+                            <div className="flex flex-col">
+                                <span className="text-sm font-medium">Date & Time</span>
+                                <span className="text-sm text-muted-foreground">{dateTime || 'Loading...'}</span>
+                            </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <MapPin className="h-5 w-5 text-muted-foreground" />
+                            <div className="flex flex-col">
+                                <span className="text-sm font-medium">GPS Coordinates</span>
+                                <span className="text-sm text-muted-foreground">{gpsCoords || 'Loading...'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <Separator />
                     <FormField
                         control={form.control}
                         name="weightReading"
@@ -464,8 +519,10 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                             </span>
                         </div>
                         <Separator className="my-2" />
-                        <AlertDialogDescription className="text-sm text-muted-foreground whitespace-pre-wrap">
-                            {state.result?.complianceDetails}
+                        <AlertDialogDescription asChild>
+                            <div className="text-sm text-muted-foreground whitespace-pre-wrap">
+                                {state.result?.complianceDetails}
+                            </div>
                         </AlertDialogDescription>
                     </div>
                 </AlertDialogHeader>
@@ -481,7 +538,4 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
         />
     </>
   );
-
-    
-
-    
+}

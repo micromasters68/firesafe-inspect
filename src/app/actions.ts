@@ -9,6 +9,8 @@ const FormSchema = z.object({
   weightReading: z.string(),
   pressureGaugeReading: z.string(),
   location: z.string(),
+  inspectionDateTime: z.string(),
+  gpsCoordinates: z.string(),
   notes: z.string().optional(),
 });
 
@@ -27,10 +29,13 @@ export async function runComplianceCheck(
     weightReading: formData.get('weightReading'),
     pressureGaugeReading: formData.get('pressureGaugeReading'),
     location: formData.get('location'),
+    inspectionDateTime: formData.get('inspectionDateTime'),
+    gpsCoordinates: formData.get('gpsCoordinates'),
     notes: formData.get('notes'),
   });
 
   if (!validatedFields.success) {
+    console.error(validatedFields.error);
     return {
       message: 'Invalid form data.',
     };
