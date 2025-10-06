@@ -153,7 +153,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
           form.setValue('gpsCoordinates', coords);
         },
         (error) => {
-          console.error("Geolocation error:", error);
           setGpsCoords('Unavailable');
           form.setValue('gpsCoordinates', 'Unavailable');
            toast({
@@ -539,3 +538,5 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
+
+    
