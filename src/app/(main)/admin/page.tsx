@@ -1,6 +1,8 @@
 
+'use client';
 import Image from "next/image";
 import { MoreHorizontal, PlusCircle } from "lucide-react";
+import React from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { users } from "@/lib/data";
+import { AddUserDialog } from "@/components/add-user-dialog";
 
 const roleVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
     supervisor: "default",
@@ -36,17 +39,32 @@ const roleVariant: Record<string, "default" | "secondary" | "destructive" | "out
 };
 
 export default function AdminPage() {
+    const [isAddUserDialogOpen, setIsAddUserDialogOpen] = React.useState(false);
+    
+    // In a real app, you'd likely lift this state up or use a state management library
+    // to re-render the table when a new user is added.
+    // For this demo, we'll just log it. A page refresh would show the new user.
+    const handleUserAdded = (newUser: any) => {
+        console.log("New user added:", newUser);
+        // In a real app, you would refetch or update state here.
+    };
+
   return (
     <div className="flex flex-col gap-4">
+        <AddUserDialog 
+            isOpen={isAddUserDialogOpen}
+            onClose={() => setIsAddUserDialogOpen(false)}
+            onUserAdded={handleUserAdded}
+        />
       <div className="flex items-center">
         <h1 className="text-lg font-semibold md:text-2xl">Admin</h1>
         <div className="ml-auto flex items-center gap-2">
-          <Button size="sm" className="h-8 gap-1">
-            <PlusCircle className="h-3.5 w-3.5" />
-            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-              Add User
-            </span>
-          </Button>
+            <Button size="sm" className="h-8 gap-1" onClick={() => setIsAddUserDialogOpen(true)}>
+                <PlusCircle className="h-3.5 w-3.5" />
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                Add User
+                </span>
+            </Button>
         </div>
       </div>
       <Card>
