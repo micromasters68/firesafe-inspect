@@ -1,9 +1,8 @@
 
-
 'use client';
 
 import { useActionState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import type { Extinguisher, ExtinguisherType } from '@/lib/types';
@@ -112,7 +111,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const initialState = { message: null, result: null };
-  const [state, dispatch, isPending] = useActionState(runComplianceCheck, initialState);
+  const [state, dispatch] = useActionState(runComplianceCheck, initialState);
   
   const [isRecording, setIsRecording] = useState(false);
   const [recognitionLang, setRecognitionLang] = useState('en-IN');
@@ -149,6 +148,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
           const currentNotes = form.getValues('notes') || '';
           form.setValue('notes', (currentNotes + ' ' + transcript).trim());
         }
+        setIsRecording(false);
       };
 
       recognitionRef.current.onend = () => {
@@ -187,7 +187,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
 
     return () => {
         if(recognitionRef.current) {
-            recognitionRef.current.stop();
+            recognitionRef.current.abort();
         }
     }
   }, [toast, form, recognitionLang]);
@@ -200,9 +200,19 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       recognitionRef.current.stop();
       setIsRecording(false);
     } else {
-      recognitionRef.current.lang = recognitionLang;
-      recognitionRef.current.start();
-      setIsRecording(true);
+      try {
+        recognitionRef.current.lang = recognitionLang;
+        recognitionRef.current.start();
+        setIsRecording(true);
+      } catch (err) {
+        console.error("Error starting speech recognition:", err);
+         toast({
+            variant: "destructive",
+            title: "Could not start recording",
+            description: "Please check microphone permissions and try again.",
+        });
+        setIsRecording(false);
+      }
     }
   };
 
@@ -236,6 +246,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     }
   }, [state.result]);
 
+  const isPending = form.formState.isSubmitting;
 
   return (
     <>
@@ -370,7 +381,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
           
           <Card>
             <CardHeader>
-              <CardTitle>Notes & Submission</CardTitle>
+              <CardTitle>Notes &amp; Submission</CardTitle>
             </CardHeader>
             <CardContent>
               <FormField
@@ -446,15 +457,17 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                         )}
                         AI Compliance Analysis
                     </AlertDialogTitle>
-                    <AlertDialogDescription className="pt-4 text-left">
-                        <h3 className="font-semibold text-foreground mb-2">Compliance Status:
+                    <div className="pt-4 text-left">
+                        <div className="font-semibold text-foreground mb-2">Compliance Status:
                             <span className={state.result?.isCompliant ? 'text-green-600' : 'text-red-600'}>
                                 {state.result?.isCompliant ? ' Compliant' : ' Not Compliant'}
                             </span>
-                        </h3>
+                        </div>
                         <Separator className="my-2" />
-                        <p className="text-sm text-muted-foreground whitespace-pre-wrap">{state.result?.complianceDetails}</p>
-                    </AlertDialogDescription>
+                        <AlertDialogDescription className="text-sm text-muted-foreground whitespace-pre-wrap">
+                            {state.result?.complianceDetails}
+                        </AlertDialogDescription>
+                    </div>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogAction>Close</AlertDialogAction>
@@ -468,4 +481,5 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
         />
     </>
   );
-}
+
+    
