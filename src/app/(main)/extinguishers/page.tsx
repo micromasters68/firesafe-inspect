@@ -1,10 +1,10 @@
 
-
 'use client';
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from 'next/navigation'
-import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine } from "lucide-react";
+import React, { useState } from "react";
+import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +31,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Input } from "@/components/ui/input";
 import { extinguishers, inspections, users } from "@/lib/data";
 import type { InspectionStatus, ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -62,6 +63,7 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
 
 export default function ExtinguishersPage() {
   const searchParams = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState("");
   const statusFilter = searchParams.get('status');
   const technicianFilter = searchParams.get('technician');
 
@@ -76,6 +78,17 @@ export default function ExtinguishersPage() {
   if (statusFilter && statusFilter !== 'all') {
     filteredExtinguishers = filteredExtinguishers.filter(extinguisher => {
       return extinguisher.status === statusFilter;
+    });
+  }
+
+  if (searchQuery) {
+    filteredExtinguishers = filteredExtinguishers.filter(extinguisher => {
+        const query = searchQuery.toLowerCase();
+        return (
+            extinguisher.extinguisher_id.toLowerCase().includes(query) ||
+            extinguisher.location.toLowerCase().includes(query) ||
+            extinguisher.status.toLowerCase().includes(query)
+        );
     });
   }
 
@@ -110,10 +123,24 @@ export default function ExtinguishersPage() {
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>Extinguisher Registry</CardTitle>
-          <CardDescription>
-            {description} {filterText}
-          </CardDescription>
+          <div className="flex justify-between items-start">
+            <div>
+              <CardTitle>Extinguisher Registry</CardTitle>
+              <CardDescription>
+                {description} {filterText}
+              </CardDescription>
+            </div>
+             <div className="relative">
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input
+                    type="search"
+                    placeholder="Search by ID, location, or status..."
+                    className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                />
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
@@ -200,7 +227,7 @@ export default function ExtinguishersPage() {
         </CardContent>
         <CardFooter>
           <div className="text-xs text-muted-foreground">
-            Showing <strong>1-{filteredExtinguishers.length}</strong> of <strong>{extinguishers.length}</strong>{" "}
+            Showing <strong>{filteredExtinguishers.length}</strong> of <strong>{extinguishers.length}</strong>{" "}
             extinguishers
           </div>
         </CardFooter>
