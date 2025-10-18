@@ -52,18 +52,10 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
             <CollapsibleContent asChild>
                 <SidebarMenuSub>
                     <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/floor'}>
-                            <Link href="/onboarding/floor">
+                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/floors'}>
+                            <Link href="/onboarding/floors">
                                 <Building/>
-                                <span>Floor Name</span>
-                            </Link>
-                        </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/map'}>
-                            <Link href="/onboarding/map">
-                                <Map/>
-                                <span>Floor Map</span>
+                                <span>Floors</span>
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
