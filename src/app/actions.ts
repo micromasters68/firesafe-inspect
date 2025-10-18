@@ -1,3 +1,4 @@
+
 'use server';
 
 import { complianceCheck, ComplianceCheckInput, ComplianceCheckOutput } from '@/ai/flows/compliance-check-tool';
@@ -10,7 +11,6 @@ const FormSchema = z.object({
   pressureGaugeReading: z.string(),
   location: z.string(),
   inspectionDateTime: z.string(),
-  gpsCoordinates: z.string(),
   notes: z.string().optional(),
 });
 
@@ -30,7 +30,6 @@ export async function runComplianceCheck(
     pressureGaugeReading: formData.get('pressureGaugeReading'),
     location: formData.get('location'),
     inspectionDateTime: formData.get('inspectionDateTime'),
-    gpsCoordinates: formData.get('gpsCoordinates'),
     notes: formData.get('notes'),
   });
 

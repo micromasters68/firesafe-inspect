@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -18,7 +19,6 @@ const ComplianceCheckInputSchema = z.object({
   pressureGaugeReading: z.string().describe('Pressure gauge reading of the extinguisher.'),
   location: z.string().describe('The location of the extinguisher (e.g., Server Room).'),
   inspectionDateTime: z.string().describe('The date and time of the current inspection.'),
-  gpsCoordinates: z.string().describe('The GPS coordinates where the inspection was performed.'),
   notes: z.string().optional().describe('Any additional notes regarding the extinguisher.'),
 });
 export type ComplianceCheckInput = z.infer<typeof ComplianceCheckInputSchema>;
@@ -42,10 +42,9 @@ const prompt = ai.definePrompt({
 Extinguisher Type: {{{extinguisherType}}}
 Last Inspection Date: {{{lastInspectionDate}}}
 Current Inspection Time: {{{inspectionDateTime}}}
-GPS Coordinates: {{{gpsCoordinates}}}
+Location: {{{location}}}
 Weight Reading: {{{weightReading}}}
 Pressure Gauge Reading: {{{pressureGaugeReading}}}
-Location: {{{location}}}
 Notes: {{{notes}}}
 
 Provide a detailed compliance report, including any issues found and recommendations, and set the isCompliant field appropriately.

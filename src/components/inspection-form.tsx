@@ -55,7 +55,6 @@ const formSchema = z.object({
   location: z.string(),
   lastInspectionDate: z.string(),
   inspectionDateTime: z.string(),
-  gpsCoordinates: z.string(),
   weightReading: z.string().min(1, 'Weight reading is required'),
   pressureGaugeReading: z.string().min(1, 'Pressure reading is required'),
   notes: z.string().optional(),
@@ -136,7 +135,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const { toast } = useToast();
   
   const [dateTime, setDateTime] = useState('');
-  const [gpsCoords, setGpsCoords] = useState('');
 
   const relevantChecklist = checklists[extinguisher.type] || [];
 
@@ -148,7 +146,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
       location: extinguisher.location,
       lastInspectionDate: extinguisher.last_inspection_date,
       inspectionDateTime: '',
-      gpsCoordinates: '',
       weightReading: '',
       pressureGaugeReading: '',
       notes: '',
@@ -160,29 +157,7 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     const currentDateTime = new Date().toLocaleString();
     setDateTime(currentDateTime);
     form.setValue('inspectionDateTime', currentDateTime);
-
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const coords = `${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`;
-          setGpsCoords(coords);
-          form.setValue('gpsCoordinates', coords);
-        },
-        (error) => {
-          setGpsCoords('Unavailable');
-          form.setValue('gpsCoordinates', 'Unavailable');
-           toast({
-            variant: "destructive",
-            title: "GPS Error",
-            description: "Could not retrieve GPS coordinates. Please ensure location services are enabled.",
-        });
-        }
-      );
-    } else {
-        setGpsCoords('Not supported');
-        form.setValue('gpsCoordinates', 'Not supported');
-    }
-  }, [form, toast]);
+  }, [form]);
 
 
   useEffect(() => {
@@ -311,7 +286,6 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
             <input type="hidden" {...form.register('lastInspectionDate')} />
             <input type="hidden" {...form.register('location')} />
             <input type="hidden" {...form.register('inspectionDateTime')} />
-            <input type="hidden" {...form.register('gpsCoordinates')} />
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-6">
@@ -334,8 +308,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
                         <div className="flex items-center space-x-2">
                             <MapPin className="h-5 w-5 text-muted-foreground" />
                             <div className="flex flex-col">
-                                <span className="text-sm font-medium">GPS Coordinates</span>
-                                <span className="text-sm text-muted-foreground">{gpsCoords || 'Loading...'}</span>
+                                <span className="text-sm font-medium">Location</span>
+                                <span className="text-sm text-muted-foreground">{extinguisher.location}</span>
                             </div>
                         </div>
                     </div>
