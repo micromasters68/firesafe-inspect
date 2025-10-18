@@ -12,7 +12,7 @@ import {
   SidebarMenuSubItem,
   SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User, Shield, Rocket, ChevronRight, MapPin } from 'lucide-react';
+import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User, Shield, Rocket, ChevronRight, MapPin, PlusCircle } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import * as React from 'react';
 
@@ -53,17 +53,17 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                 <SidebarMenuSub>
                     <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
-                            <Link href="#">
-                                <MapPin/>
-                                <span>Location</span>
+                            <Link href="/onboarding/location">
+                                <PlusCircle/>
+                                <span>Register New Location</span>
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                      <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/extinguishers'}>
+                        <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
                             <Link href="/extinguishers/new">
                                 <FlameKindling/>
-                                <span>Extinguishers</span>
+                                <span>Register Extinguisher</span>
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
