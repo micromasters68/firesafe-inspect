@@ -21,6 +21,7 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
   const pathname = usePathname();
   const [isOnboardingOpen, setIsOnboardingOpen] = React.useState(pathname.startsWith('/onboarding'));
   const [isExtinguishersOpen, setIsExtinguishersOpen] = React.useState(pathname.startsWith('/extinguishers'));
+  const [isFloorsOpen, setIsFloorsOpen] = React.useState(pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location'));
   const [isRegisterLocationOpen, setIsRegisterLocationOpen] = React.useState(pathname.startsWith('/extinguishers/new'));
 
   const authContext = React.useContext(AuthContext);
@@ -60,43 +61,52 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
             </CollapsibleTrigger>
             <CollapsibleContent asChild>
                 <SidebarMenuSub>
-                    <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/floors'}>
-                            <Link href="/onboarding/floors">
-                                <Building/>
-                                <span>Floors</span>
-                            </Link>
-                        </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    {canView(['super-user', 'facility-manager']) && (
-                      <SidebarMenuSubItem>
-                          <Collapsible asChild open={isRegisterLocationOpen} onOpenChange={setIsRegisterLocationOpen}>
-                            <SidebarMenuItem className='ml-[-1rem]'>
-                              <CollapsibleTrigger asChild>
-                                  <SidebarMenuSubButton className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/extinguishers/new') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
-                                      <Link href="/onboarding/location">
-                                          <PlusCircle/>
-                                          <span>Register New Location</span>
-                                          <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
-                                      </Link>
-                                  </SidebarMenuSubButton>
-                              </CollapsibleTrigger>
-                              <CollapsibleContent asChild>
-                                  <SidebarMenuSub>
-                                      <SidebarMenuSubItem>
-                                          <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
-                                              <Link href="/extinguishers/new">
-                                                  <FlameKindling/>
-                                                  <span>Register Extinguisher</span>
-                                              </Link>
-                                          </SidebarMenuSubButton>
-                                      </SidebarMenuSubItem>
-                                  </SidebarMenuSub>
-                              </CollapsibleContent>
-                            </SidebarMenuItem>
-                          </Collapsible>
-                      </SidebarMenuSubItem>
-                    )}
+                    <Collapsible asChild open={isFloorsOpen} onOpenChange={setIsFloorsOpen}>
+                      <SidebarMenuItem className='ml-[-1rem]'>
+                        <CollapsibleTrigger asChild>
+                            <SidebarMenuSubButton className={cn("w-[calc(100%_+_1rem)]", (pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location')) && "bg-sidebar-accent text-sidebar-accent-foreground")}>
+                                  <Link href="/onboarding/floors">
+                                    <Building/>
+                                    <span>Floors</span>
+                                    <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                  </Link>
+                            </SidebarMenuSubButton>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent asChild>
+                          <SidebarMenuSub>
+                            {canView(['super-user', 'facility-manager']) && (
+                            <SidebarMenuSubItem>
+                                <Collapsible asChild open={isRegisterLocationOpen} onOpenChange={setIsRegisterLocationOpen}>
+                                  <SidebarMenuItem className='ml-[-1rem]'>
+                                    <CollapsibleTrigger asChild>
+                                        <SidebarMenuSubButton className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/extinguishers/new') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
+                                            <Link href="/onboarding/location">
+                                                <PlusCircle/>
+                                                <span>Register New Location</span>
+                                                <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                            </Link>
+                                        </SidebarMenuSubButton>
+                                    </CollapsibleTrigger>
+                                    <CollapsibleContent asChild>
+                                        <SidebarMenuSub>
+                                            <SidebarMenuSubItem>
+                                                <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
+                                                    <Link href="/extinguishers/new">
+                                                        <FlameKindling/>
+                                                        <span>Register Extinguisher</span>
+                                                    </Link>
+                                                </SidebarMenuSubButton>
+                                            </SidebarMenuSubItem>
+                                        </SidebarMenuSub>
+                                    </CollapsibleContent>
+                                  </SidebarMenuItem>
+                                </Collapsible>
+                            </SidebarMenuSubItem>
+                            )}
+                          </SidebarMenuSub>
+                        </CollapsibleContent>
+                      </SidebarMenuItem>
+                    </Collapsible>
                 </SidebarMenuSub>
             </CollapsibleContent>
           </SidebarMenuItem>
