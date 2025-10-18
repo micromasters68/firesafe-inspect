@@ -21,6 +21,8 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
   const pathname = usePathname();
   const [isOnboardingOpen, setIsOnboardingOpen] = React.useState(pathname.startsWith('/onboarding'));
   const [isExtinguishersOpen, setIsExtinguishersOpen] = React.useState(pathname.startsWith('/extinguishers'));
+  const [isRegisterLocationOpen, setIsRegisterLocationOpen] = React.useState(pathname.startsWith('/extinguishers/new'));
+
   const authContext = React.useContext(AuthContext);
   const userRole = authContext?.user?.role;
 
@@ -68,12 +70,31 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                     </SidebarMenuSubItem>
                     {canView(['super-user', 'facility-manager']) && (
                       <SidebarMenuSubItem>
-                          <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
-                              <Link href="/onboarding/location">
-                                  <PlusCircle/>
-                                  <span>Register New Location</span>
-                              </Link>
-                          </SidebarMenuSubButton>
+                          <Collapsible asChild open={isRegisterLocationOpen} onOpenChange={setIsRegisterLocationOpen}>
+                            <SidebarMenuItem className='ml-[-1rem]'>
+                              <CollapsibleTrigger asChild>
+                                  <SidebarMenuSubButton className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/extinguishers/new') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
+                                      <Link href="/onboarding/location">
+                                          <PlusCircle/>
+                                          <span>Register New Location</span>
+                                          <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                      </Link>
+                                  </SidebarMenuSubButton>
+                              </CollapsibleTrigger>
+                              <CollapsibleContent asChild>
+                                  <SidebarMenuSub>
+                                      <SidebarMenuSubItem>
+                                          <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
+                                              <Link href="/extinguishers/new">
+                                                  <FlameKindling/>
+                                                  <span>Register Extinguisher</span>
+                                              </Link>
+                                          </SidebarMenuSubButton>
+                                      </SidebarMenuSubItem>
+                                  </SidebarMenuSub>
+                              </CollapsibleContent>
+                            </SidebarMenuItem>
+                          </Collapsible>
                       </SidebarMenuSubItem>
                     )}
                 </SidebarMenuSub>
@@ -100,7 +121,7 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
           <SidebarMenuItem>
             <CollapsibleTrigger asChild>
                 <SidebarMenuButton
-                isActive={pathname.startsWith('/extinguishers')}
+                isActive={pathname.startsWith('/extinguishers') && !pathname.startsWith('/extinguishers/new')}
                 tooltip="Extinguishers"
                 >
                 <FlameKindling className="h-4 w-4" />
@@ -115,14 +136,6 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             <Link href="/extinguishers">
                                 <FlameKindling/>
                                 <span>Registry</span>
-                            </Link>
-                        </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                     <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
-                            <Link href="/extinguishers/new">
-                                <FlameKindling/>
-                                <span>Register Extinguisher</span>
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
