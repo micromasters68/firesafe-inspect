@@ -57,7 +57,7 @@ export default function AdminPage() {
             onUserAdded={handleUserAdded}
         />
       <div className="flex items-center">
-        <h1 className="text-lg font-semibold md:text-2xl">Admin</h1>
+        <h1 className="text-lg font-semibold md:text-2xl">User Management</h1>
         <div className="ml-auto flex items-center gap-2">
             <Button size="sm" className="h-8 gap-1" onClick={() => setIsAddUserDialogOpen(true)}>
                 <PlusCircle className="h-3.5 w-3.5" />

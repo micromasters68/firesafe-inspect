@@ -18,7 +18,7 @@ import * as React from 'react';
 
 const menuItems = [
   // { href: '/onboarding', label: 'Onboarding', icon: Rocket },
-  { href: '/admin', label: 'Admin View', icon: Shield },
+  { href: '/admin', label: 'User Management', icon: Shield },
   { href: '/dashboard', label: 'Supervisor View', icon: LayoutDashboard },
   { href: '/technician', label: 'Technician View', icon: User },
   { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
