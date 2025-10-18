@@ -2,23 +2,46 @@ import type { SVGProps } from 'react';
 
 export function Logo(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      viewBox="0 0 100 100" 
+      width="100" 
+      height="100"
       {...props}
     >
-      <path d="M10.4 4.2c.2-1.2 1.2-2.2 2.4-2.2s2.2 1 2.4 2.2" />
-      <path d="M12.4 4.2c.1.3.2.7.2 1.1 0 1.5-1.3 2.7-2.7 2.7S7.2 6.8 7.2 5.3c0-.4.1-.8.2-1.1" />
-      <path d="M14.5 9.5c.2.2.4.4.6.6" />
-      <path d="M12.8 12.8a5.5 5.5 0 0 0-5.6 0" />
-      <path d="M17 17a5.5 5.5 0 0 0-10 0" />
-      <path d="M14 22V12" />
-      <path d="M10 22V12" />
+      <defs>
+        <linearGradient id="flameGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style={{stopColor: '#FF4E50', stopOpacity: 1}} />
+          <stop offset="100%" style={{stopColor: '#F9D423', stopOpacity: 1}} />
+        </linearGradient>
+      </defs>
+      <path 
+        d="M50 5 C 15 15, 15 80, 50 95 C 85 80, 85 15, 50 5 Z" 
+        fill="#FFFFFF" 
+        stroke="#4A6A8A" 
+        strokeWidth="2"
+      />
+      <circle 
+        cx="50" 
+        cy="45" 
+        r="20" 
+        stroke="#4A6A8A" 
+        strokeWidth="4" 
+        fill="none" 
+      />
+      <path 
+        d="M48,55 C45,50 45,40 50,35 C55,40 55,50 52,55 C58,50 50,25 50,25 C50,25 42,50 48,55Z" 
+        fill="#E25822"
+      />
+       <line 
+        x1="35" 
+        y1="60" 
+        x2="20" 
+        y2="75" 
+        stroke="#4A6A8A" 
+        strokeWidth="6" 
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
