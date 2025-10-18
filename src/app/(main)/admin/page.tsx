@@ -31,6 +31,8 @@ import {
 } from "@/components/ui/table";
 import { users } from "@/lib/data";
 import { AddUserDialog } from "@/components/add-user-dialog";
+import { EditUserDialog } from "@/components/edit-user-dialog";
+import type { User } from "@/lib/types";
 
 const roleVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
     supervisor: "default",
@@ -40,14 +42,22 @@ const roleVariant: Record<string, "default" | "secondary" | "destructive" | "out
 
 export default function AdminPage() {
     const [isAddUserDialogOpen, setIsAddUserDialogOpen] = React.useState(false);
-    
-    // In a real app, you'd likely lift this state up or use a state management library
-    // to re-render the table when a new user is added.
-    // For this demo, we'll just log it. A page refresh would show the new user.
-    const handleUserAdded = (newUser: any) => {
-        console.log("New user added:", newUser);
-        // In a real app, you would refetch or update state here.
+    const [isEditUserDialogOpen, setIsEditUserDialogOpen] = React.useState(false);
+    const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
+    const [userList, setUserList] = React.useState<User[]>(users);
+
+    const handleUserAdded = (newUser: User) => {
+        setUserList([...userList, newUser]);
     };
+
+    const handleUserUpdated = (updatedUser: User) => {
+        setUserList(userList.map(user => user.uid === updatedUser.uid ? updatedUser : user));
+    }
+
+    const openEditDialog = (user: User) => {
+        setSelectedUser(user);
+        setIsEditUserDialogOpen(true);
+    }
 
   return (
     <div className="flex flex-col gap-4">
@@ -56,6 +66,14 @@ export default function AdminPage() {
             onClose={() => setIsAddUserDialogOpen(false)}
             onUserAdded={handleUserAdded}
         />
+        {selectedUser && (
+            <EditUserDialog
+                isOpen={isEditUserDialogOpen}
+                onClose={() => setIsEditUserDialogOpen(false)}
+                user={selectedUser}
+                onUserUpdated={handleUserUpdated}
+            />
+        )}
       <div className="flex items-center">
         <h1 className="text-lg font-semibold md:text-2xl">User Management</h1>
         <div className="ml-auto flex items-center gap-2">
@@ -90,7 +108,7 @@ export default function AdminPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {users.map((user) => (
+              {userList.map((user) => (
                 <TableRow key={user.uid}>
                   <TableCell className="hidden sm:table-cell">
                     <Image
@@ -126,7 +144,7 @@ export default function AdminPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Edit User</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => openEditDialog(user)}>Edit User</DropdownMenuItem>
                         <DropdownMenuItem className="text-destructive">
                           Remove User
                         </DropdownMenuItem>
@@ -140,7 +158,7 @@ export default function AdminPage() {
         </CardContent>
         <CardFooter>
           <div className="text-xs text-muted-foreground">
-            Showing <strong>1-{users.length}</strong> of <strong>{users.length}</strong>{" "}
+            Showing <strong>1-{userList.length}</strong> of <strong>{userList.length}</strong>{" "}
             users
           </div>
         </CardFooter>
