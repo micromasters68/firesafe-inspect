@@ -20,7 +20,7 @@ import { AuthContext } from '@/contexts/auth-context';
 export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
   const [isOnboardingOpen, setIsOnboardingOpen] = React.useState(pathname.startsWith('/onboarding'));
-  const [isExtinguishersOpen, setIsExtinguishersOpen] = React.useState(pathname.startsWith('/extinguishers') || pathname.startsWith('/onboarding/location'));
+  const [isExtinguishersOpen, setIsExtinguishersOpen] = React.useState(pathname.startsWith('/extinguishers'));
   const authContext = React.useContext(AuthContext);
   const userRole = authContext?.user?.role;
 
@@ -66,6 +66,16 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
+                    {canView(['super-user', 'facility-manager']) && (
+                      <SidebarMenuSubItem>
+                          <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
+                              <Link href="/onboarding/location">
+                                  <PlusCircle/>
+                                  <span>Register New Location</span>
+                              </Link>
+                          </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    )}
                 </SidebarMenuSub>
             </CollapsibleContent>
           </SidebarMenuItem>
@@ -90,7 +100,7 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
           <SidebarMenuItem>
             <CollapsibleTrigger asChild>
                 <SidebarMenuButton
-                isActive={pathname.startsWith('/extinguishers') || pathname.startsWith('/onboarding/location')}
+                isActive={pathname.startsWith('/extinguishers')}
                 tooltip="Extinguishers"
                 >
                 <FlameKindling className="h-4 w-4" />
@@ -108,16 +118,6 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
-                    {canView(['super-user', 'facility-manager']) && (
-                      <SidebarMenuSubItem>
-                          <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
-                              <Link href="/onboarding/location">
-                                  <PlusCircle/>
-                                  <span>Register New Location</span>
-                              </Link>
-                          </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    )}
                      <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
                             <Link href="/extinguishers/new">
