@@ -25,7 +25,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
   const icons: Record<ExtinguisherType, React.ElementType> = {
@@ -52,7 +51,6 @@ export default function TechnicianPage() {
 
   // Mocking a logged-in technician. In a real app, this would come from auth.
   const technician = users.find(u => u.role === 'technician');
-  const technicianMapImage = PlaceHolderImages.find(img => img.id === 'technician-map');
   
   if (!technician) {
     return <div className="p-4">Technician user not found.</div>;
@@ -165,15 +163,13 @@ export default function TechnicianPage() {
             </CardHeader>
             <CardContent>
                 <div className="relative w-full h-80 rounded-lg overflow-hidden">
-                    {technicianMapImage && (
-                      <Image 
-                          src={technicianMapImage.imageUrl} 
-                          alt={technicianMapImage.description} 
-                          fill
-                          style={{objectFit: 'cover'}}
-                          data-ai-hint={technicianMapImage.imageHint}
-                      />
-                    )}
+                    <Image 
+                        src="/images/building-map.png" 
+                        alt="A floor plan showing extinguisher locations" 
+                        fill
+                        style={{objectFit: 'cover'}}
+                        data-ai-hint="floor plan"
+                    />
                 </div>
             </CardContent>
         </Card>

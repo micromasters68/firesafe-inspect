@@ -4,11 +4,9 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/logo';
 
 export default function LoginPage() {
-  const loginBg = PlaceHolderImages.find((img) => img.id === 'login-background');
   return (
     <div className="w-full lg:grid lg:min-h-[100vh] lg:grid-cols-2 xl:min-h-[100vh]">
       <div className="flex items-center justify-center py-12">
@@ -50,15 +48,13 @@ export default function LoginPage() {
         </div>
       </div>
       <div className="hidden bg-muted lg:block relative">
-        {loginBg && (
-          <Image
-            src={loginBg.imageUrl}
-            alt={loginBg.description}
-            data-ai-hint={loginBg.imageHint}
-            fill
-            className="object-cover"
-          />
-        )}
+        <Image
+          src="/images/firesafe-login.png"
+          alt="A friendly technician in a control room, ready to assist."
+          data-ai-hint="technician illustration"
+          fill
+          className="object-cover"
+        />
       </div>
     </div>
   );
