@@ -39,7 +39,7 @@ import type { User } from '@/lib/types';
 const formSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   email: z.string().email('Invalid email address'),
-  role: z.enum(['admin', 'facility-manager', 'technician', 'super-user']),
+  role: z.enum(['facility-manager', 'technician', 'super-user']),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -137,7 +137,6 @@ export function AddUserDialog({ isOpen, onClose, onUserAdded }: AddUserDialogPro
                         </FormControl>
                         <SelectContent>
                         <SelectItem value="super-user">Super User</SelectItem>
-                        <SelectItem value="admin">Admin</SelectItem>
                         <SelectItem value="facility-manager">Facility Manager</SelectItem>
                         <SelectItem value="technician">Technician</SelectItem>
                         </SelectContent>

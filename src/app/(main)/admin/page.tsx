@@ -37,7 +37,6 @@ import type { User } from "@/lib/types";
 const roleVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
     'facility-manager': "default",
     technician: "secondary",
-    admin: "destructive",
     "super-user": "destructive",
 };
 
