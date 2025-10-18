@@ -1,5 +1,6 @@
 
 'use client';
+import React, { useState, useMemo } from 'react';
 import {
   Card,
   CardContent,
@@ -25,7 +26,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube, Map, Flame } from "lucide-react";
+import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube, Map, Flame, Building, MapPin } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -116,6 +117,19 @@ const statusIndicatorClasses: Record<InspectionStatus, string> = {
 
 export default function DashboardPage() {
   const recentInspections = inspections.slice(0, 5);
+  const [selectedFloor, setSelectedFloor] = useState('All');
+  const [selectedZone, setSelectedZone] = useState('All');
+
+  const floors = useMemo(() => ['All', ...Array.from(new Set(extinguishers.map(e => e.floor)))], []);
+  const zones = useMemo(() => ['All', ...Array.from(new Set(extinguishers.map(e => e.zone)))], []);
+
+  const filteredExtinguishers = useMemo(() => {
+    return extinguishers.filter(ext => {
+      const floorMatch = selectedFloor === 'All' || ext.floor === selectedFloor;
+      const zoneMatch = selectedZone === 'All' || ext.zone === selectedZone;
+      return floorMatch && zoneMatch;
+    });
+  }, [selectedFloor, selectedZone]);
   
   const getExtinguisher = (id: string) => extinguishers.find(e => e.extinguisher_id === id);
   const getTechnician = (uid: string) => users.find(u => u.uid === uid);
@@ -242,14 +256,33 @@ export default function DashboardPage() {
         </Card>
       </div>
        <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-                <div className="grid gap-2">
-                    <CardTitle>Extinguisher Locations</CardTitle>
-                    <CardDescription>
-                    A map showing all extinguisher locations in the facility.
-                    </CardDescription>
+            <CardHeader>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="grid gap-2">
+                        <CardTitle>Extinguisher Locations</CardTitle>
+                        <CardDescription>
+                        A map showing all extinguisher locations in the facility.
+                        </CardDescription>
+                    </div>
+                    <div className='flex items-center gap-2'>
+                        <Select value={selectedFloor} onValueChange={setSelectedFloor}>
+                            <SelectTrigger className="w-full sm:w-[160px]">
+                                <SelectValue placeholder="Select Floor" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {floors.map(floor => <SelectItem key={floor} value={floor}>{floor}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
+                        <Select value={selectedZone} onValueChange={setSelectedZone}>
+                            <SelectTrigger className="w-full sm:w-[160px]">
+                                <SelectValue placeholder="Select Zone" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {zones.map(zone => <SelectItem key={zone} value={zone}>{zone}</SelectItem>)}
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </div>
-                <Map className="h-6 w-6 text-muted-foreground" />
             </CardHeader>
             <CardContent>
                 <TooltipProvider>
@@ -261,7 +294,7 @@ export default function DashboardPage() {
                             style={{objectFit: 'cover'}}
                             data-ai-hint="floor plan"
                         />
-                        {extinguishers.map((ext) => (
+                        {filteredExtinguishers.map((ext) => (
                             <UITooltip key={ext.extinguisher_id}>
                                 <TooltipTrigger asChild>
                                     <Link href={`/inspections/${ext.extinguisher_id}`}>
@@ -279,6 +312,10 @@ export default function DashboardPage() {
                                 <TooltipContent>
                                     <p className="font-bold">{ext.extinguisher_id}</p>
                                     <p>{ext.location}</p>
+                                    <div className="text-sm text-muted-foreground">
+                                        <p className='flex items-center'><Building className="w-3 h-3 mr-1.5" />{ext.floor}</p>
+                                        <p className='flex items-center'><MapPin className="w-3 h-3 mr-1.5" />Zone {ext.zone}</p>
+                                    </div>
                                     <p>Status: <span className={cn("font-semibold", {
                                         'text-green-500': ext.status === 'Passed',
                                         'text-destructive': ext.status === 'Failed',

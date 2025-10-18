@@ -1,3 +1,4 @@
+
 export type ExtinguisherType = 'CO2' | 'Powder' | 'Water' | 'Wet Chemical' | 'Foam';
 export type InspectionStatus = 'Passed' | 'Failed' | 'Due' | 'Overdue';
 
@@ -5,6 +6,8 @@ export interface Extinguisher {
   extinguisher_id: string;
   type: ExtinguisherType;
   location: string;
+  floor: string;
+  zone: 'A' | 'B' | 'C' | 'D';
   capacity: string;
   rating: string;
   rechargeable: boolean;
