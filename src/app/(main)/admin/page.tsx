@@ -38,6 +38,7 @@ const roleVariant: Record<string, "default" | "secondary" | "destructive" | "out
     supervisor: "default",
     technician: "secondary",
     admin: "destructive",
+    "super-user": "destructive",
 };
 
 export default function AdminPage() {

@@ -39,7 +39,7 @@ import { Label } from '@/components/ui/label';
 
 
 const formSchema = z.object({
-  role: z.enum(['admin', 'supervisor', 'technician']),
+  role: z.enum(['admin', 'supervisor', 'technician', 'super-user']),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -121,9 +121,10 @@ export function EditUserDialog({ isOpen, onClose, user, onUserUpdated }: EditUse
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                        <SelectItem value="technician">Technician</SelectItem>
-                        <SelectItem value="supervisor">Supervisor</SelectItem>
+                        <SelectItem value="super-user">Super User</SelectItem>
                         <SelectItem value="admin">Admin</SelectItem>
+                        <SelectItem value="supervisor">Supervisor</SelectItem>
+                        <SelectItem value="technician">Technician</SelectItem>
                         </SelectContent>
                     </Select>
                     <FormMessage />
