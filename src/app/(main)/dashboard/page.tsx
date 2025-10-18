@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Card,
@@ -24,7 +25,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube } from "lucide-react";
+import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube, Map } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,7 @@ import {
   LabelList,
 } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import Image from "next/image";
 
 const totalExtinguishers = extinguishers.length;
 const passedInspections = extinguishers.filter(e => e.status === 'Passed').length;
@@ -146,8 +148,8 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
+      <div className="grid gap-4 auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Recent Inspections</CardTitle>
             <CardDescription>
@@ -194,7 +196,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3">
+        <Card>
           <CardHeader>
             <CardTitle>Inspection Overview</CardTitle>
             <CardDescription>
@@ -226,6 +228,28 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+       <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div className="grid gap-2">
+                    <CardTitle>Extinguisher Locations</CardTitle>
+                    <CardDescription>
+                    A map showing all extinguisher locations in the facility.
+                    </CardDescription>
+                </div>
+                <Map className="h-6 w-6 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <div className="relative w-full h-[400px] rounded-lg overflow-hidden">
+                    <Image 
+                        src="/images/building-map.png" 
+                        alt="A floor plan showing extinguisher locations" 
+                        fill
+                        style={{objectFit: 'cover'}}
+                        data-ai-hint="floor plan"
+                    />
+                </div>
+            </CardContent>
+        </Card>
     </div>
     );
 }
