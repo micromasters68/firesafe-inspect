@@ -35,6 +35,7 @@ import {
 import { UserCog } from 'lucide-react';
 import type { User } from '@/lib/types';
 import { useEffect } from 'react';
+import { Label } from '@/components/ui/label';
 
 
 const formSchema = z.object({
