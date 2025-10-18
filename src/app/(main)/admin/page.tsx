@@ -2,7 +2,8 @@
 'use client';
 import Image from "next/image";
 import { MoreHorizontal, PlusCircle } from "lucide-react";
-import React from "react";
+import React, { useContext, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ import { users } from "@/lib/data";
 import { AddUserDialog } from "@/components/add-user-dialog";
 import { EditUserDialog } from "@/components/edit-user-dialog";
 import type { User } from "@/lib/types";
+import { AuthContext } from "@/contexts/auth-context";
 
 const roleVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
     'facility-manager': "default",
@@ -45,6 +47,19 @@ export default function AdminPage() {
     const [isEditUserDialogOpen, setIsEditUserDialogOpen] = React.useState(false);
     const [selectedUser, setSelectedUser] = React.useState<User | null>(null);
     const [userList, setUserList] = React.useState<User[]>(users);
+    const authContext = useContext(AuthContext);
+    const router = useRouter();
+
+    useEffect(() => {
+        if (authContext?.user?.role === 'technician') {
+            router.push('/dashboard');
+        }
+    }, [authContext?.user, router]);
+
+
+    if (authContext?.user?.role === 'technician') {
+        return <p>Unauthorized</p>;
+    }
 
     const handleUserAdded = (newUser: User) => {
         setUserList([...userList, newUser]);

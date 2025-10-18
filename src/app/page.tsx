@@ -1,12 +1,34 @@
+
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useContext } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
+import { AuthContext } from '@/contexts/auth-context';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { users } from '@/lib/data';
 
 export default function LoginPage() {
+  const router = useRouter();
+  const authContext = useContext(AuthContext);
+
+  const handleLogin = (uid: string) => {
+    authContext?.login(uid);
+    router.push('/dashboard');
+  };
+
   return (
     <div className="w-full lg:grid lg:min-h-[100vh] lg:grid-cols-2 xl:min-h-[100vh]">
       <div className="flex items-center justify-center py-12">
@@ -16,34 +38,33 @@ export default function LoginPage() {
               <Logo className="h-8 w-8 text-primary" />
               <h1 className="text-3xl font-bold font-headline">FireSafe Inspect</h1>
             </div>
-            <p className="text-balance text-muted-foreground">Enter your email below to login to your account</p>
+            <p className="text-balance text-muted-foreground">Select a user to log in</p>
           </div>
           <div className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required />
+              <Label htmlFor="user">Select User</Label>
+              <Select onValueChange={(uid) => handleLogin(uid)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select a user to login" />
+                </SelectTrigger>
+                <SelectContent>
+                  {users.map((user) => (
+                    <SelectItem key={user.uid} value={user.uid}>
+                      <div className="flex items-center gap-2">
+                        <Image src={user.avatar} alt={user.name} width={24} height={24} className="rounded-full" />
+                        <div>
+                          <p>{user.name}</p>
+                          <p className="text-xs text-muted-foreground">{user.role}</p>
+                        </div>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-                <Link href="#" className="ml-auto inline-block text-sm underline">
-                  Forgot your password?
-                </Link>
-              </div>
-              <Input id="password" type="password" required />
-            </div>
-            <Button type="submit" className="w-full" asChild>
-              <Link href="/dashboard">Login</Link>
-            </Button>
-            <Button variant="outline" className="w-full">
-              Login with Google
-            </Button>
-          </div>
-          <div className="mt-4 text-center text-sm">
-            Don&apos;t have an account?{' '}
-            <Link href="#" className="underline">
-              Sign up
-            </Link>
+            <p className="text-center text-sm text-muted-foreground">
+              Login is simplified for demonstration. No password required.
+            </p>
           </div>
         </div>
       </div>

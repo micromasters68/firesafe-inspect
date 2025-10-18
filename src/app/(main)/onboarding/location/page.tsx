@@ -35,7 +35,8 @@ import {
 } from '@/components/ui/select';
 import { MapPin, PlusCircle } from 'lucide-react';
 import { extinguishers } from '@/lib/data';
-import { useMemo } from 'react';
+import { useContext, useMemo, useEffect } from 'react';
+import { AuthContext } from '@/contexts/auth-context';
 
 
 const formSchema = z.object({
@@ -51,6 +52,13 @@ export default function RegisterLocationPage() {
     const { toast } = useToast();
     const router = useRouter();
     const floors = useMemo(() => [...Array.from(new Set(extinguishers.map(e => e.floor)))], []);
+    const authContext = useContext(AuthContext);
+
+    useEffect(() => {
+        if (authContext?.user?.role === 'technician') {
+            router.push('/dashboard');
+        }
+    }, [authContext?.user, router]);
 
 
     const form = useForm<FormData>({
@@ -73,6 +81,10 @@ export default function RegisterLocationPage() {
         
         // Redirect or clear form
         router.push('/dashboard'); 
+    }
+
+    if (authContext?.user?.role === 'technician') {
+        return <p>Unauthorized</p>;
     }
 
   return (

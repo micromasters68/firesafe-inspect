@@ -1,4 +1,6 @@
 
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,14 +13,31 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { users } from '@/lib/data';
 import Link from 'next/link';
+import { useContext } from 'react';
+import { AuthContext } from '@/contexts/auth-context';
 
 export function UserNav() {
-  const user = users.find((u) => u.role === 'facility-manager'); // Mock: get facility manager user
+  const authContext = useContext(AuthContext);
+  const user = authContext?.user;
 
   if (!user) {
-    return null;
+    return (
+      <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+          <Avatar className="h-9 w-9">
+            <AvatarFallback>??</AvatarFallback>
+          </Avatar>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" align="end" forceMount>
+         <DropdownMenuItem asChild>
+          <Link href="/">Log in</Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+      </DropdownMenu>
+    );
   }
 
   const userInitials = user.name.split(' ').map((n) => n[0]).join('');
@@ -57,8 +76,8 @@ export function UserNav() {
           <DropdownMenuItem>New Team</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/">Log out</Link>
+        <DropdownMenuItem onClick={() => authContext?.logout()}>
+          Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

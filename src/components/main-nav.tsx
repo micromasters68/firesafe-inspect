@@ -15,26 +15,31 @@ import {
 import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User, Shield, Rocket, ChevronRight, MapPin, PlusCircle, Building, Map } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import * as React from 'react';
-
-const menuItems = [
-  // { href: '/onboarding', label: 'Onboarding', icon: Rocket },
-  { href: '/admin', label: 'User Management', icon: Shield },
-  { href: '/dashboard', label: 'Facility Manager View', icon: LayoutDashboard },
-  { href: '/technician', label: 'Technician View', icon: User },
-  // { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
-  { href: '/reports', label: 'Reports', icon: FileText },
-];
-
-const helpMenuItems = [
-    { href: '/settings', label: 'Settings', icon: Settings },
-    { href: '/support', label: 'Support', icon: LifeBuoy },
-]
+import { AuthContext } from '@/contexts/auth-context';
 
 export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
   const [isOnboardingOpen, setIsOnboardingOpen] = React.useState(pathname.startsWith('/onboarding'));
   const [isExtinguishersOpen, setIsExtinguishersOpen] = React.useState(pathname.startsWith('/extinguishers') || pathname.startsWith('/onboarding/location'));
+  const authContext = React.useContext(AuthContext);
+  const userRole = authContext?.user?.role;
 
+  const menuItems = [
+    { href: '/admin', label: 'User Management', icon: Shield, roles: ['super-user', 'facility-manager'] },
+    { href: '/dashboard', label: 'Facility Manager View', icon: LayoutDashboard, roles: ['super-user', 'facility-manager'] },
+    { href: '/technician', label: 'Technician View', icon: User, roles: ['technician'] },
+    { href: '/reports', label: 'Reports', icon: FileText, roles: ['super-user', 'facility-manager'] },
+  ];
+
+  const helpMenuItems = [
+      { href: '/settings', label: 'Settings', icon: Settings },
+      { href: '/support', label: 'Support', icon: LifeBuoy },
+  ]
+
+  const canView = (roles: string[] | undefined) => {
+    if (!roles || !userRole) return true;
+    return roles.includes(userRole);
+  }
 
   return (
     <nav className={cn('flex flex-col justify-between h-full', className)} {...props}>
@@ -66,18 +71,20 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
           </SidebarMenuItem>
         </Collapsible>
         {menuItems.map((item) => (
-          <SidebarMenuItem key={item.href}>
-            <SidebarMenuButton
-              asChild
-              isActive={pathname === item.href}
-              tooltip={item.label}
-            >
-              <Link href={item.href}>
-                <item.icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          canView(item.roles) && (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon className="h-4 w-4" />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )
         ))}
          <Collapsible asChild open={isExtinguishersOpen} onOpenChange={setIsExtinguishersOpen}>
           <SidebarMenuItem>
@@ -101,14 +108,16 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
-                            <Link href="/onboarding/location">
-                                <PlusCircle/>
-                                <span>Register New Location</span>
-                            </Link>
-                        </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+                    {canView(['super-user', 'facility-manager']) && (
+                      <SidebarMenuSubItem>
+                          <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
+                              <Link href="/onboarding/location">
+                                  <PlusCircle/>
+                                  <span>Register New Location</span>
+                              </Link>
+                          </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    )}
                      <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
                             <Link href="/extinguishers/new">
