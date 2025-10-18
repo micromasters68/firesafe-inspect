@@ -20,7 +20,7 @@
     },
     {
       "id": "technician-map",
-      "description": "A floor plan showing extinguisher locations",
+      "description": "Floor plan",
       "imageUrl": "https://storage.googleapis.com/aifire-3c35b.appspot.com/public-assets/building-map.png",
       "imageHint": "floor plan"
     }
