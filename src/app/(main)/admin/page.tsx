@@ -35,7 +35,7 @@ import { EditUserDialog } from "@/components/edit-user-dialog";
 import type { User } from "@/lib/types";
 
 const roleVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
-    supervisor: "default",
+    'facility-manager': "default",
     technician: "secondary",
     admin: "destructive",
     "super-user": "destructive",

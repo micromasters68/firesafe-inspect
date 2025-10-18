@@ -42,7 +42,7 @@ export interface Report {
 export interface User {
   uid: string;
   name: string;
-  role: 'technician' | 'supervisor' | 'admin' | 'super-user';
+  role: 'technician' | 'facility-manager' | 'admin' | 'super-user';
   email: string;
   avatar: string;
 }

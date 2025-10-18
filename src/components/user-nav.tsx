@@ -1,3 +1,4 @@
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,10 +13,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { users } from '@/lib/data';
 import Link from 'next/link';
-import { Logo } from './logo';
 
 export function UserNav() {
-  const user = users.find((u) => u.role === 'supervisor'); // Mock: get supervisor user
+  const user = users.find((u) => u.role === 'facility-manager'); // Mock: get facility manager user
 
   if (!user) {
     return null;

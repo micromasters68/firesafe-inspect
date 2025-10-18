@@ -3,7 +3,7 @@ import type { Extinguisher, Inspection, User, Report } from './types';
 import { subDays, format } from 'date-fns';
 
 export const users: User[] = [
-  { uid: 'supervisor_anjana', name: 'Anjana Sharma', role: 'supervisor', email: 'anjana.sharma@micromasters.io', avatar: 'https://picsum.photos/seed/anjana/40/40' },
+  { uid: 'supervisor_anjana', name: 'Anjana Sharma', role: 'facility-manager', email: 'anjana.sharma@micromasters.io', avatar: 'https://picsum.photos/seed/anjana/40/40' },
   { uid: 'tech_rajkumar', name: 'Raj Kumar', role: 'technician', email: 'raj.kumar@micromasters.io', avatar: 'https://picsum.photos/seed/raj/40/40' },
   { uid: 'tech_priya', name: 'Priya Singh', role: 'technician', email: 'priya.singh@micromasters.io', avatar: 'https://picsum.photos/seed/priya/40/40' },
 ];
