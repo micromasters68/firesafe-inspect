@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -61,15 +62,13 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
             <CollapsibleContent asChild>
                 <SidebarMenuSub>
                     <Collapsible asChild open={isFloorsOpen} onOpenChange={setIsFloorsOpen}>
-                      <SidebarMenuItem className='ml-[-1rem]'>
+                      <div>
                         <CollapsibleTrigger asChild>
                             <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", (pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location')) && "bg-sidebar-accent text-sidebar-accent-foreground")}>
-                                  <Link href="/onboarding/floors" asChild>
-                                    <a>
+                                  <Link href="/onboarding/floors">
                                       <Building/>
                                       <span>Floors</span>
                                       <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
-                                    </a>
                                   </Link>
                             </SidebarMenuSubButton>
                         </CollapsibleTrigger>
@@ -108,7 +107,7 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             )}
                           </SidebarMenuSub>
                         </CollapsibleContent>
-                      </SidebarMenuItem>
+                      </div>
                     </Collapsible>
                 </SidebarMenuSub>
             </CollapsibleContent>
