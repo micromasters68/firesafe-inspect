@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "login-background",
-      "description": "Abstract background with orange and grey tones",
-      "imageUrl": "https://images.unsplash.com/photo-1676018526208-0c80014f8a50?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMG9yYW5nZXxlbnwwfHx8fDE3NTk2NjEzMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "abstract orange"
+      "description": "A friendly technician in a control room, ready to assist.",
+      "imageUrl": "https://storage.googleapis.com/aifire-3c35b.appspot.com/public-assets/technician-hero.png",
+      "imageHint": "technician illustration"
     },
     {
       "id": "avatar-1",
