@@ -38,7 +38,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   return (
     <SettingsContext.Provider value={{ customerName, setCustomerName, logo, setLogo }}>
       <SidebarProvider>
-        <div className="min-h-screen">
           <Sidebar>
             <SidebarHeader>
               <div className="flex items-center gap-2 p-2">
@@ -78,7 +77,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             </header>
             <main className="p-4 sm:px-6 sm:py-0">{children}</main>
           </SidebarInset>
-        </div>
       </SidebarProvider>
     </SettingsContext.Provider>
   );
