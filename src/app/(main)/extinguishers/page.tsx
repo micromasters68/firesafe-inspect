@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from 'next/navigation'
 import React, { useState } from "react";
-import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine, Search } from "lucide-react";
+import { PlusCircle, MoreHorizontal, FlameKindling, Wind, Droplets, SprayCan, QrCode, ScanLine, Search, TestTube, Beaker } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -55,6 +55,8 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
     'CO2': Wind,
     'Powder': SprayCan,
     'Water': Droplets,
+    'Wet Chemical': TestTube,
+    'Foam': Beaker,
   };
   const Icon = icons[type] || FlameKindling;
   return <Icon className="h-5 w-5" />;

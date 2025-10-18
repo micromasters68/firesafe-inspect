@@ -333,12 +333,38 @@ export const extinguishers: Extinguisher[] = [
     last_inspection_date: format(subDays(new Date(), 55), 'yyyy-MM-dd'),
     status: 'Overdue',
   },
+  {
+    extinguisher_id: 'EXT-026',
+    type: 'Foam',
+    location: 'Kitchen, Cafeteria',
+    capacity: '6 L',
+    rating: 'A:B',
+    rechargeable: true,
+    photo_url: 'https://picsum.photos/seed/ext26/200/200',
+    created_by: 'tech_priya',
+    created_at: format(subDays(new Date(), 40), 'yyyy-MM-dd'),
+    last_inspection_date: format(subDays(new Date(), 10), 'yyyy-MM-dd'),
+    status: 'Passed',
+  },
+  {
+    extinguisher_id: 'EXT-027',
+    type: 'Wet Chemical',
+    location: 'Commercial Kitchen',
+    capacity: '6 L',
+    rating: 'A:F',
+    rechargeable: true,
+    photo_url: 'https://picsum.photos/seed/ext27/200/200',
+    created_by: 'tech_rajkumar',
+    created_at: format(subDays(new Date(), 55), 'yyyy-MM-dd'),
+    last_inspection_date: format(subDays(new Date(), 25), 'yyyy-MM-dd'),
+    status: 'Due',
+  },
 ];
 
 
 export const inspections: Inspection[] = [
     ...extinguishers.map((ext, index) => ({
-        inspection_id: `INS-${format(subDays(new Date(), [5, 35, 2, 10, 1, 12, 40, 3, 20, 28, 60, 5, 15, 8, 25, 4, 18, 7, 22, 29, 50, 11, 6, 26, 55][index]), 'yyyyMMdd')}-${ext.extinguisher_id}`,
+        inspection_id: `INS-${format(subDays(new Date(), [5, 35, 2, 10, 1, 12, 40, 3, 20, 28, 60, 5, 15, 8, 25, 4, 18, 7, 22, 29, 50, 11, 6, 26, 55, 10, 25][index]), 'yyyyMMdd')}-${ext.extinguisher_id}`,
         extinguisher_id: ext.extinguisher_id,
         date: ext.last_inspection_date,
         status: (ext.status === 'Passed' || ext.status === 'Failed') ? ext.status : 'Passed',

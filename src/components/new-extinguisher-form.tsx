@@ -38,7 +38,7 @@ import { format } from 'date-fns';
 
 const formSchema = z.object({
   extinguisher_id: z.string().min(1, 'ID is required'),
-  type: z.enum(['CO2', 'Powder', 'Water']),
+  type: z.enum(['CO2', 'Powder', 'Water', 'Wet Chemical', 'Foam']),
   location: z.string().min(1, 'Location is required'),
   capacity: z.string().min(1, 'Capacity is required'),
   rating: z.string().min(1, 'Rating is required'),
@@ -126,6 +126,8 @@ export function NewExtinguisherForm() {
                       <SelectItem value="CO2">CO2</SelectItem>
                       <SelectItem value="Powder">Powder</SelectItem>
                       <SelectItem value="Water">Water</SelectItem>
+                      <SelectItem value="Wet Chemical">Wet Chemical</SelectItem>
+                      <SelectItem value="Foam">Foam</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />

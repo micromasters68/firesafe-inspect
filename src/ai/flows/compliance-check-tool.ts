@@ -12,7 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const ComplianceCheckInputSchema = z.object({
-  extinguisherType: z.string().describe('The type of fire extinguisher (e.g., CO2, Powder, Water).'),
+  extinguisherType: z.string().describe('The type of fire extinguisher (e.g., CO2, Powder, Water, Wet Chemical, Foam).'),
   lastInspectionDate: z.string().describe('The date of the last inspection (YYYY-MM-DD).'),
   weightReading: z.string().describe('Weight reading of the extinguisher.'),
   pressureGaugeReading: z.string().describe('Pressure gauge reading of the extinguisher.'),

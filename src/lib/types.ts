@@ -1,4 +1,4 @@
-export type ExtinguisherType = 'CO2' | 'Powder' | 'Water';
+export type ExtinguisherType = 'CO2' | 'Powder' | 'Water' | 'Wet Chemical' | 'Foam';
 export type InspectionStatus = 'Passed' | 'Failed' | 'Due' | 'Overdue';
 
 export interface Extinguisher {

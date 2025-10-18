@@ -92,6 +92,22 @@ const checklists: Record<ExtinguisherType, string[]> = {
     'Inspect cartridge', 
     'Check liquid'
   ],
+  'Wet Chemical': [
+    'Located in designated place',
+    'Pressure gauge operable',
+    'Tamper seals intact',
+    'Exterior cleaned',
+    'Check nozzle for blockage',
+    'Verify chemical expiry date',
+  ],
+  'Foam': [
+    'Located in designated place',
+    'Pressure gauge operable',
+    'Tamper seals intact',
+    'Exterior cleaned',
+    'Check nozzle for blockage',
+    'Verify foam concentrate level',
+  ],
 };
 
 const languages = [
@@ -119,8 +135,8 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
   const recognitionRef = useRef<any>(null);
   const { toast } = useToast();
   
-  const [dateTime, setDateTime] = useState<string | null>(null);
-  const [gpsCoords, setGpsCoords] = useState<string | null>(null);
+  const [dateTime, setDateTime] = useState('');
+  const [gpsCoords, setGpsCoords] = useState('');
 
   const relevantChecklist = checklists[extinguisher.type] || [];
 
@@ -538,5 +554,3 @@ export function InspectionForm({ extinguisher }: { extinguisher: Extinguisher })
     </>
   );
 }
-
-    

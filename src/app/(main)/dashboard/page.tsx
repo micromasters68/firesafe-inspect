@@ -24,7 +24,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass } from "lucide-react";
+import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -62,6 +62,8 @@ const ExtinguisherTypeIcon = ({ type }: { type: ExtinguisherType }) => {
     'CO2': Wind,
     'Powder': SprayCan,
     'Water': Droplets,
+    'Wet Chemical': TestTube,
+    'Foam': Beaker,
   };
   const Icon = icons[type] || FlameKindling;
   return <Icon className="h-4 w-4 text-muted-foreground" />;
