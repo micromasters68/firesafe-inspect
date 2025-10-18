@@ -12,7 +12,7 @@ import {
   SidebarMenuSubItem,
   SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
-import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User, Shield, Rocket, ChevronRight, MapPin, PlusCircle } from 'lucide-react';
+import { LayoutDashboard, FlameKindling, FileText, Settings, LifeBuoy, User, Shield, Rocket, ChevronRight, MapPin, PlusCircle, Building, Map } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import * as React from 'react';
 
@@ -51,6 +51,22 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
             </CollapsibleTrigger>
             <CollapsibleContent asChild>
                 <SidebarMenuSub>
+                    <SidebarMenuSubItem>
+                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/floor'}>
+                            <Link href="/onboarding/floor">
+                                <Building/>
+                                <span>Floor Name</span>
+                            </Link>
+                        </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                    <SidebarMenuSubItem>
+                        <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/map'}>
+                            <Link href="/onboarding/map">
+                                <Map/>
+                                <span>Floor Map</span>
+                            </Link>
+                        </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
                             <Link href="/onboarding/location">
