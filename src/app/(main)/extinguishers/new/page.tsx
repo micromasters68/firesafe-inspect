@@ -15,7 +15,7 @@ export default function NewExtinguisherPage() {
           </Link>
         </Button>
         <h1 className="flex-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight sm:grow-0">
-          Register New Extinguisher
+          Add Extinguisher
         </h1>
       </div>
       <NewExtinguisherForm />

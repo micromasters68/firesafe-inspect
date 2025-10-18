@@ -110,7 +110,7 @@ export function NewExtinguisherForm() {
     extinguishers.push(newExtinguisher);
 
     toast({
-      title: 'Extinguisher Registered',
+      title: 'Extinguisher Added',
       description: `${data.extinguisher_id} has been added to the registry.`,
     });
     router.push('/extinguishers');
@@ -276,7 +276,7 @@ export function NewExtinguisherForm() {
           </div>
         </div>
         <div className="mt-6 flex justify-end">
-            <Button type="submit">Register Extinguisher</Button>
+            <Button type="submit">Add Extinguisher</Button>
         </div>
       </form>
     </Form>

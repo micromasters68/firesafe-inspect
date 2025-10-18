@@ -75,7 +75,7 @@ export default function RegisterLocationPage() {
         console.log('New location data:', data);
 
         toast({
-        title: 'Location Registered',
+        title: 'Location Added',
         description: `${data.locationName} has been added to the system.`,
         });
         
@@ -91,7 +91,7 @@ export default function RegisterLocationPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-4">
         <h1 className="flex-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight sm:grow-0">
-          Register New Location
+          Add Location
         </h1>
       </div>
       <Form {...form}>
@@ -156,7 +156,7 @@ export default function RegisterLocationPage() {
                 <CardFooter className="border-t px-6 py-4">
                     <Button type="submit">
                         <PlusCircle className='mr-2' />
-                        Register Location
+                        Add Location
                     </Button>
                 </CardFooter>
             </Card>

@@ -65,11 +65,11 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                       <div>
                         <CollapsibleTrigger asChild>
                             <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", (pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location')) && "bg-sidebar-accent text-sidebar-accent-foreground")}>
-                                  <Link href="/onboarding/floors">
-                                      <Building/>
-                                      <span>Floors</span>
-                                      <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
-                                  </Link>
+                                <Link href="/onboarding/floors">
+                                  <Building/>
+                                  <span>Floors</span>
+                                  <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                </Link>
                             </SidebarMenuSubButton>
                         </CollapsibleTrigger>
                         <CollapsibleContent asChild>
@@ -77,13 +77,13 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             {canView(['super-user', 'facility-manager']) && (
                             <div>
                                 <Collapsible asChild open={isRegisterLocationOpen} onOpenChange={setIsRegisterLocationOpen}>
-                                  <SidebarMenuItem className='ml-[-1rem]'>
+                                  <div>
                                     <CollapsibleTrigger asChild>
-                                        <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/extinguishers/new') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
+                                        <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/onboarding/location') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
                                             <Link href="/onboarding/location">
                                                 <>
                                                   <PlusCircle/>
-                                                  <span>Register New Location</span>
+                                                  <span>Add Location</span>
                                                   <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
                                                 </>
                                             </Link>
@@ -95,13 +95,13 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                                                 <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers/new'}>
                                                     <Link href="/extinguishers/new">
                                                         <FlameKindling/>
-                                                        <span>Register Extinguisher</span>
+                                                        <span>Add Extinguisher</span>
                                                     </Link>
                                                 </SidebarMenuSubButton>
                                             </SidebarMenuSubItem>
                                         </SidebarMenuSub>
                                     </CollapsibleContent>
-                                  </SidebarMenuItem>
+                                  </div>
                                 </Collapsible>
                             </div>
                             )}

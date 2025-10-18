@@ -117,7 +117,7 @@ export default function ExtinguishersPage() {
             <Link href="/extinguishers/new">
                 <PlusCircle className="h-3.5 w-3.5" />
                 <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                Register Extinguisher
+                Add Extinguisher
                 </span>
             </Link>
           </Button>
