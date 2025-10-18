@@ -64,11 +64,13 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                     <Collapsible asChild open={isFloorsOpen} onOpenChange={setIsFloorsOpen}>
                       <SidebarMenuItem className='ml-[-1rem]'>
                         <CollapsibleTrigger asChild>
-                            <SidebarMenuSubButton className={cn("w-[calc(100%_+_1rem)]", (pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location')) && "bg-sidebar-accent text-sidebar-accent-foreground")}>
+                            <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", (pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location')) && "bg-sidebar-accent text-sidebar-accent-foreground")}>
                                   <Link href="/onboarding/floors">
-                                    <Building/>
-                                    <span>Floors</span>
-                                    <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                    <>
+                                      <Building/>
+                                      <span>Floors</span>
+                                      <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                    </>
                                   </Link>
                             </SidebarMenuSubButton>
                         </CollapsibleTrigger>
@@ -79,11 +81,13 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                                 <Collapsible asChild open={isRegisterLocationOpen} onOpenChange={setIsRegisterLocationOpen}>
                                   <SidebarMenuItem className='ml-[-1rem]'>
                                     <CollapsibleTrigger asChild>
-                                        <SidebarMenuSubButton className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/extinguishers/new') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
+                                        <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", pathname.startsWith('/extinguishers/new') && "bg-sidebar-accent text-sidebar-accent-foreground")}>
                                             <Link href="/onboarding/location">
-                                                <PlusCircle/>
-                                                <span>Register New Location</span>
-                                                <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                                <>
+                                                  <PlusCircle/>
+                                                  <span>Register New Location</span>
+                                                  <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                                                </>
                                             </Link>
                                         </SidebarMenuSubButton>
                                     </CollapsibleTrigger>
