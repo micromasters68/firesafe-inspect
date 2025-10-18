@@ -170,7 +170,7 @@ export default function TechnicianPage() {
                           src={technicianMapImage.imageUrl} 
                           alt={technicianMapImage.description} 
                           fill
-                          objectFit="cover"
+                          style={{objectFit: 'cover'}}
                           data-ai-hint={technicianMapImage.imageHint}
                       />
                     )}
