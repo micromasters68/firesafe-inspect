@@ -26,12 +26,21 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { MapPin, PlusCircle } from 'lucide-react';
+import { extinguishers } from '@/lib/data';
+import { useMemo } from 'react';
 
 
 const formSchema = z.object({
   locationName: z.string().min(1, 'Location name is required'),
-  floor: z.string().optional(),
+  floor: z.string().min(1, 'Floor is required'),
   description: z.string().optional(),
 });
 
@@ -41,6 +50,8 @@ type FormData = z.infer<typeof formSchema>;
 export default function RegisterLocationPage() {
     const { toast } = useToast();
     const router = useRouter();
+    const floors = useMemo(() => [...Array.from(new Set(extinguishers.map(e => e.floor)))], []);
+
 
     const form = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -85,7 +96,7 @@ export default function RegisterLocationPage() {
                         control={form.control}
                         name="locationName"
                         render={({ field }) => (
-                            <FormItem className="md:col-span-2">
+                            <FormItem>
                             <FormLabel>Location Name</FormLabel>
                             <FormControl>
                                 <Input placeholder="e.g., Server Room, Wing A" {...field} />
@@ -94,15 +105,24 @@ export default function RegisterLocationPage() {
                             </FormItem>
                         )}
                     />
-                    <FormField
+                     <FormField
                         control={form.control}
                         name="floor"
                         render={({ field }) => (
                             <FormItem>
                             <FormLabel>Floor / Level</FormLabel>
-                            <FormControl>
-                                <Input placeholder="e.g., 1st Floor, Basement" {...field} />
-                            </FormControl>
+                             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select a floor" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    {floors.map(floor => (
+                                        <SelectItem key={floor} value={floor}>{floor}</SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
                             <FormMessage />
                             </FormItem>
                         )}

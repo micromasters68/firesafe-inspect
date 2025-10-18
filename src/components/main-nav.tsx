@@ -21,7 +21,7 @@ const menuItems = [
   { href: '/admin', label: 'User Management', icon: Shield },
   { href: '/dashboard', label: 'Facility Manager View', icon: LayoutDashboard },
   { href: '/technician', label: 'Technician View', icon: User },
-  { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
+  // { href: '/extinguishers', label: 'Extinguishers', icon: FlameKindling },
   { href: '/reports', label: 'Reports', icon: FileText },
 ];
 
@@ -33,6 +33,8 @@ const helpMenuItems = [
 export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElement>) {
   const pathname = usePathname();
   const [isOnboardingOpen, setIsOnboardingOpen] = React.useState(pathname.startsWith('/onboarding'));
+  const [isExtinguishersOpen, setIsExtinguishersOpen] = React.useState(pathname.startsWith('/extinguishers') || pathname.startsWith('/onboarding/location'));
+
 
   return (
     <nav className={cn('flex flex-col justify-between h-full', className)} {...props}>
@@ -59,6 +61,46 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                             </Link>
                         </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
+                </SidebarMenuSub>
+            </CollapsibleContent>
+          </SidebarMenuItem>
+        </Collapsible>
+        {menuItems.map((item) => (
+          <SidebarMenuItem key={item.href}>
+            <SidebarMenuButton
+              asChild
+              isActive={pathname === item.href}
+              tooltip={item.label}
+            >
+              <Link href={item.href}>
+                <item.icon className="h-4 w-4" />
+                <span>{item.label}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ))}
+         <Collapsible asChild open={isExtinguishersOpen} onOpenChange={setIsExtinguishersOpen}>
+          <SidebarMenuItem>
+            <CollapsibleTrigger asChild>
+                <SidebarMenuButton
+                isActive={pathname.startsWith('/extinguishers') || pathname.startsWith('/onboarding/location')}
+                tooltip="Extinguishers"
+                >
+                <FlameKindling className="h-4 w-4" />
+                <span>Extinguishers</span>
+                <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
+                </SidebarMenuButton>
+            </CollapsibleTrigger>
+            <CollapsibleContent asChild>
+                <SidebarMenuSub>
+                     <SidebarMenuSubItem>
+                        <SidebarMenuSubButton asChild isActive={pathname === '/extinguishers'}>
+                            <Link href="/extinguishers">
+                                <FlameKindling/>
+                                <span>Registry</span>
+                            </Link>
+                        </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
                     <SidebarMenuSubItem>
                         <SidebarMenuSubButton asChild isActive={pathname === '/onboarding/location'}>
                             <Link href="/onboarding/location">
@@ -79,20 +121,6 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
             </CollapsibleContent>
           </SidebarMenuItem>
         </Collapsible>
-        {menuItems.map((item) => (
-          <SidebarMenuItem key={item.href}>
-            <SidebarMenuButton
-              asChild
-              isActive={pathname === item.href}
-              tooltip={item.label}
-            >
-              <Link href={item.href}>
-                <item.icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        ))}
       </SidebarMenu>
       <SidebarMenu>
         {helpMenuItems.map((item) => (
