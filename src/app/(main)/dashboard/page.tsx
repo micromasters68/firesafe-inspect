@@ -123,7 +123,7 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold md:text-2xl">Supervisor Dashboard</h1>
+        <h1 className="text-lg font-semibold md:text-2xl">Facility Manager Dashboard</h1>
         <div className="flex items-center gap-2">
             <Select>
                 <SelectTrigger className="w-[180px]">
