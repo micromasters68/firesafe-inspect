@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -65,19 +64,19 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                       <SidebarMenuItem className='ml-[-1rem]'>
                         <CollapsibleTrigger asChild>
                             <SidebarMenuSubButton asChild className={cn("w-[calc(100%_+_1rem)]", (pathname.startsWith('/onboarding/floors') || pathname.startsWith('/onboarding/location')) && "bg-sidebar-accent text-sidebar-accent-foreground")}>
-                                  <Link href="/onboarding/floors">
-                                    <>
+                                  <Link href="/onboarding/floors" asChild>
+                                    <a>
                                       <Building/>
                                       <span>Floors</span>
                                       <ChevronRight className="ml-auto h-4 w-4 transition-transform ui-open:rotate-90" />
-                                    </>
+                                    </a>
                                   </Link>
                             </SidebarMenuSubButton>
                         </CollapsibleTrigger>
                         <CollapsibleContent asChild>
                           <SidebarMenuSub>
                             {canView(['super-user', 'facility-manager']) && (
-                            <SidebarMenuSubItem>
+                            <div>
                                 <Collapsible asChild open={isRegisterLocationOpen} onOpenChange={setIsRegisterLocationOpen}>
                                   <SidebarMenuItem className='ml-[-1rem]'>
                                     <CollapsibleTrigger asChild>
@@ -105,7 +104,7 @@ export function MainNav({ className, ...props }: React.HTMLAttributes<HTMLElemen
                                     </CollapsibleContent>
                                   </SidebarMenuItem>
                                 </Collapsible>
-                            </SidebarMenuSubItem>
+                            </div>
                             )}
                           </SidebarMenuSub>
                         </CollapsibleContent>
