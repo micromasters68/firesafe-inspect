@@ -20,6 +20,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 90), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 5), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 25, y: 30 },
   },
   {
     extinguisher_id: 'EXT-002',
@@ -33,6 +34,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 120), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 35), 'yyyy-MM-dd'),
     status: 'Overdue',
+    map_location: { x: 75, y: 80 },
   },
   {
     extinguisher_id: 'EXT-003',
@@ -46,6 +48,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 60), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 2), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 50, y: 50 },
   },
   {
     extinguisher_id: 'EXT-004',
@@ -59,6 +62,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 200), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 10), 'yyyy-MM-dd'),
     status: 'Failed',
+    map_location: { x: 10, y: 90 },
   },
     {
     extinguisher_id: 'EXT-005',
@@ -72,6 +76,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 45), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 1), 'yyyy-MM-dd'),
     status: 'Due',
+    map_location: { x: 80, y: 15 },
   },
   {
     extinguisher_id: 'EXT-006',
@@ -85,6 +90,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 80), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 12), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 65, y: 65 },
   },
   {
     extinguisher_id: 'EXT-007',
@@ -98,6 +104,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 150), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 40), 'yyyy-MM-dd'),
     status: 'Overdue',
+    map_location: { x: 33, y: 44 },
   },
   {
     extinguisher_id: 'EXT-008',
@@ -111,6 +118,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 100), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 3), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 55, y: 22 },
   },
   {
     extinguisher_id: 'EXT-009',
@@ -124,6 +132,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 75), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 20), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 90, y: 50 },
   },
   {
     extinguisher_id: 'EXT-010',
@@ -137,6 +146,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 250), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 28), 'yyyy-MM-dd'),
     status: 'Due',
+    map_location: { x: 20, y: 75 },
   },
   {
     extinguisher_id: 'EXT-011',
@@ -150,6 +160,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 300), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 60), 'yyyy-MM-dd'),
     status: 'Overdue',
+    map_location: { x: 40, y: 10 },
   },
   {
     extinguisher_id: 'EXT-012',
@@ -163,6 +174,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 180), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 5), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 5, y: 5 },
   },
   {
     extinguisher_id: 'EXT-013',
@@ -176,6 +188,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 140), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 15), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 95, y: 95 },
   },
   {
     extinguisher_id: 'EXT-014',
@@ -189,6 +202,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 95), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 8), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 70, y: 40 },
   },
   {
     extinguisher_id: 'EXT-015',
@@ -202,6 +216,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 110), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 25), 'yyyy-MM-dd'),
     status: 'Due',
+    map_location: { x: 15, y: 60 },
   },
   {
     extinguisher_id: 'EXT-016',
@@ -215,6 +230,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 50), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 4), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 88, y: 30 },
   },
   {
     extinguisher_id: 'EXT-017',
@@ -228,6 +244,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 130), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 18), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 50, y: 95 },
   },
   {
     extinguisher_id: 'EXT-018',
@@ -241,6 +258,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 70), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 7), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 60, y: 10 },
   },
   {
     extinguisher_id: 'EXT-019',
@@ -254,6 +272,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 220), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 22), 'yyyy-MM-dd'),
     status: 'Failed',
+    map_location: { x: 15, y: 15 },
   },
   {
     extinguisher_id: 'EXT-020',
@@ -267,6 +286,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 160), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 29), 'yyyy-MM-dd'),
     status: 'Due',
+    map_location: { x: 30, y: 70 },
   },
   {
     extinguisher_id: 'EXT-021',
@@ -280,6 +300,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 320), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 50), 'yyyy-MM-dd'),
     status: 'Overdue',
+    map_location: { x: 78, y: 55 },
   },
   {
     extinguisher_id: 'EXT-022',
@@ -293,6 +314,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 85), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 11), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 45, y: 85 },
   },
   {
     extinguisher_id: 'EXT-023',
@@ -306,6 +328,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 65), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 6), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 5, y: 50 },
   },
   {
     extinguisher_id: 'EXT-024',
@@ -319,6 +342,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 190), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 26), 'yyyy-MM-dd'),
     status: 'Due',
+    map_location: { x: 95, y: 5 },
   },
   {
     extinguisher_id: 'EXT-025',
@@ -332,6 +356,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 280), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 55), 'yyyy-MM-dd'),
     status: 'Overdue',
+    map_location: { x: 22, y: 88 },
   },
   {
     extinguisher_id: 'EXT-026',
@@ -345,6 +370,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 40), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 10), 'yyyy-MM-dd'),
     status: 'Passed',
+    map_location: { x: 68, y: 78 },
   },
   {
     extinguisher_id: 'EXT-027',
@@ -358,6 +384,7 @@ export const extinguishers: Extinguisher[] = [
     created_at: format(subDays(new Date(), 55), 'yyyy-MM-dd'),
     last_inspection_date: format(subDays(new Date(), 25), 'yyyy-MM-dd'),
     status: 'Due',
+    map_location: { x: 60, y: 85 },
   },
 ];
 

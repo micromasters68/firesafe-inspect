@@ -25,7 +25,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { extinguishers, inspections, users } from "@/lib/data";
 import { InspectionStatus } from "@/lib/types";
-import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube, Map } from "lucide-react";
+import { File, AlertCircle, CalendarClock, CheckCircle, XCircle, FlameKindling, Wind, Droplets, SprayCan, Package, ClipboardCheck, Calendar as CalendarIcon, Hourglass, Beaker, TestTube, Map, Flame } from "lucide-react";
 import type { ExtinguisherType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,12 @@ import {
 } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import Image from "next/image";
+import {
+    Tooltip as UITooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+  } from "@/components/ui/tooltip"
 
 const totalExtinguishers = extinguishers.length;
 const passedInspections = extinguishers.filter(e => e.status === 'Passed').length;
@@ -99,6 +105,13 @@ const chartConfig = {
     color: "hsl(var(--chart-5))",
   },
 }
+
+const statusIndicatorClasses: Record<InspectionStatus, string> = {
+    Passed: 'bg-green-500 border-green-700',
+    Failed: 'bg-destructive border-red-800 animate-pulse',
+    Due: 'bg-gray-500 border-gray-700',
+    Overdue: 'bg-red-800 border-red-900 animate-pulse',
+};
 
 
 export default function DashboardPage() {
@@ -239,15 +252,44 @@ export default function DashboardPage() {
                 <Map className="h-6 w-6 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                <div className="relative w-full h-[400px] rounded-lg overflow-hidden">
-                    <Image 
-                        src="/images/building-map.png" 
-                        alt="A floor plan showing extinguisher locations" 
-                        fill
-                        style={{objectFit: 'cover'}}
-                        data-ai-hint="floor plan"
-                    />
-                </div>
+                <TooltipProvider>
+                    <div className="relative w-full h-[400px] rounded-lg overflow-hidden border">
+                        <Image 
+                            src="/images/building-map.png" 
+                            alt="A floor plan showing extinguisher locations" 
+                            fill
+                            style={{objectFit: 'cover'}}
+                            data-ai-hint="floor plan"
+                        />
+                        {extinguishers.map((ext) => (
+                            <UITooltip key={ext.extinguisher_id}>
+                                <TooltipTrigger asChild>
+                                    <Link href={`/inspections/${ext.extinguisher_id}`}>
+                                        <div 
+                                            className={cn(
+                                                "absolute w-4 h-4 rounded-full border-2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer shadow-lg flex items-center justify-center",
+                                                statusIndicatorClasses[ext.status]
+                                            )}
+                                            style={{ left: `${ext.map_location.x}%`, top: `${ext.map_location.y}%` }}
+                                        >
+                                          <Flame className="w-2 h-2 text-white" />
+                                        </div>
+                                    </Link>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p className="font-bold">{ext.extinguisher_id}</p>
+                                    <p>{ext.location}</p>
+                                    <p>Status: <span className={cn("font-semibold", {
+                                        'text-green-500': ext.status === 'Passed',
+                                        'text-destructive': ext.status === 'Failed',
+                                        'text-gray-500': ext.status === 'Due',
+                                        'text-red-800': ext.status === 'Overdue'
+                                    })}>{ext.status}</span></p>
+                                </TooltipContent>
+                            </UITooltip>
+                        ))}
+                    </div>
+                </TooltipProvider>
             </CardContent>
         </Card>
     </div>

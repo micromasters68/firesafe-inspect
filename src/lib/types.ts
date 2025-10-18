@@ -13,6 +13,10 @@ export interface Extinguisher {
   created_at: string;
   last_inspection_date: string;
   status: InspectionStatus;
+  map_location: {
+    x: number;
+    y: number;
+  }
 }
 
 export interface Inspection {
