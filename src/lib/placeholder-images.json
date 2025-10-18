@@ -3,7 +3,7 @@
     {
       "id": "login-background",
       "description": "A friendly technician in a control room, ready to assist.",
-      "imageUrl": "https://storage.googleapis.com/aifire-3c35b.appspot.com/public-assets/technician-hero.png",
+      "imageUrl": "https://storage.googleapis.com/aifire-3c35b.appspot.com/public-assets/firesafe-login.png",
       "imageHint": "technician illustration"
     },
     {
@@ -21,7 +21,7 @@
     {
       "id": "technician-map",
       "description": "A floor plan showing extinguisher locations",
-      "imageUrl": "https://storage.googleapis.com/aifire-3c35b.appspot.com/public-assets/floor-plan.png",
+      "imageUrl": "https://storage.googleapis.com/aifire-3c35b.appspot.com/public-assets/building-map.png",
       "imageHint": "floor plan"
     }
   ]
