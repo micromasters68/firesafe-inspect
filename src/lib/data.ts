@@ -456,7 +456,7 @@ export const inspections: Inspection[] = [
 ];
 
 export const reports: Report[] = [
-    { report_id: `weekly-${format(subDays(new Date(), 7), 'yyyyMMdd')}`, generated_by: 'system', date: format(subDays(new Date(), 7), 'yyyy-MM-dd'), technician: 'All', pdf_url: '#' },
-    { report_id: `weekly-${format(subDays(new Date(), 14), 'yyyyMMdd')}`, generated_by: 'system', date: format(subDays(new Date(), 14), 'yyyy-MM-dd'), technician: 'All', pdf_url: '#' },
-    { report_id: `weekly-${format(subDays(new Date(), 21), 'yyyyMMdd')}`, generated_by: 'system', date: format(subDays(new Date(), 21), 'yyyy-MM-dd'), technician: 'tech_rajkumar', pdf_url: '#' },
+    { report_id: `weekly-${format(subDays(new Date(), 7), 'yyyyMMdd')}`, generated_by: 'system', date: format(subDays(new Date(), 7), 'yyyy-MM-dd'), technician: 'All', pdf_url: '#', dateRange: `${format(subDays(new Date(), 13), 'MM/dd/yy')} - ${format(subDays(new Date(), 7), 'MM/dd/yy')}` },
+    { report_id: `weekly-${format(subDays(new Date(), 14), 'yyyyMMdd')}`, generated_by: 'system', date: format(subDays(new Date(), 14), 'yyyy-MM-dd'), technician: 'All', pdf_url: '#', dateRange: `${format(subDays(new Date(), 20), 'MM/dd/yy')} - ${format(subDays(new Date(), 14), 'MM/dd/yy')}` },
+    { report_id: `weekly-${format(subDays(new Date(), 21), 'yyyyMMdd')}`, generated_by: 'system', date: format(subDays(new Date(), 21), 'yyyy-MM-dd'), technician: 'tech_rajkumar', pdf_url: '#', dateRange: `${format(subDays(new Date(), 27), 'MM/dd/yy')} - ${format(subDays(new Date(), 21), 'MM/dd/yy')}` },
 ];

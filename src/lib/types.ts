@@ -37,6 +37,7 @@ export interface Report {
   date: string;
   technician: string;
   pdf_url: string;
+  dateRange?: string;
 }
 
 export interface User {
