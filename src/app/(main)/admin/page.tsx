@@ -62,7 +62,7 @@ export default function AdminPage() {
     }
 
     const handleUserAdded = (newUser: User) => {
-        setUserList([...userList, newUser]);
+        setUserList(prevUsers => [...prevUsers, newUser]);
     };
 
     const handleUserUpdated = (updatedUser: User) => {

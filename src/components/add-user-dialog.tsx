@@ -65,20 +65,19 @@ export function AddUserDialog({ isOpen, onClose, onUserAdded }: AddUserDialogPro
     // In a real app, this would be an API call.
     const newUser: User = {
         ...data,
-        uid: `user_${Date.now()}`, // simple unique id
+        uid: `user_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`, // simple unique id
         avatar: `https://picsum.photos/seed/${data.name.split(' ')[0]}/40/40`,
     }
     
     // For demonstration, we push to the mock data array.
     // This is not persistent and will be lost on page refresh.
-    users.push(newUser);
+    onUserAdded(newUser);
 
     toast({
       title: 'User Added',
       description: `${data.name} has been added to the system.`,
     });
     
-    onUserAdded(newUser);
     form.reset();
     onClose();
   }
