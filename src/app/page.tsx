@@ -4,7 +4,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useContext } from 'react';
+import { useState, useContext } from 'react';
+import { Loader2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,10 +24,14 @@ import { users } from '@/lib/data';
 export default function LoginPage() {
   const router = useRouter();
   const authContext = useContext(AuthContext);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   const handleLogin = (uid: string) => {
+    setIsLoggingIn(true);
     authContext?.login(uid);
-    router.push('/dashboard');
+    setTimeout(() => {
+      router.push('/dashboard');
+    }, 400);
   };
 
   return (
@@ -43,9 +48,16 @@ export default function LoginPage() {
           <div className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="user">Select User</Label>
-              <Select onValueChange={(uid) => handleLogin(uid)}>
+              <Select disabled={isLoggingIn} onValueChange={(uid) => handleLogin(uid)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select a user to login" />
+                  {isLoggingIn ? (
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                      <span>Logging in...</span>
+                    </div>
+                  ) : (
+                    <SelectValue placeholder="Select a user to login" />
+                  )}
                 </SelectTrigger>
                 <SelectContent>
                   {users.map((user) => (
